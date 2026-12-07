@@ -1,0 +1,123 @@
+---
+import { asset, type Project } from "@/data/profile";
+
+interface Props {
+  title: string;
+  images: Project["images"];
+  wide?: boolean;
+}
+
+const { title, images, wide = false } = Astro.props as Props;
+const arrow =
+  "absolute top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full border border-[var(--line)] bg-[var(--component-bg)] text-[var(--text)] text-lg hover:text-[var(--sec)] transition disabled:opacity-0 disabled:pointer-events-none";
+---
+
+<div class="mb-4" data-gallery role="group" aria-roledescription="carousel" aria-label={`${title} images`}>
+  <div class="relative rounded-2xl overflow-hidden border border-[var(--line)]">
+    <!-- Swipe and keyboard scrolling work without JavaScript; the script adds arrows and dots. -->
+    <div class="gallery-track flex overflow-x-auto snap-x snap-mandatory" data-track tabindex="0">
+      {
+        images.map((image) => (
+          <a
+            href={asset(image.src)}
+            target="_blank"
+            rel="noopener"
+            title="Open full image"
+            class="block w-full shrink-0 snap-start"
+          >
+            <img
+              src={asset(image.src)}
+              alt={image.alt}
+              loading="lazy"
+              class:list={[
+                "w-full object-cover",
+                wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]",
+              ]}
+            />
+          </a>
+        ))
+      }
+    </div>
+    {
+      images.length > 1 && (
+        <>
+          <button type="button" class:list={[arrow, "left-2"]} data-step="-1" aria-label="Previous image" hidden>
+            ‹
+          </button>
+          <button type="button" class:list={[arrow, "right-2"]} data-step="1" aria-label="Next image" hidden>
+            ›
+          </button>
+        </>
+      )
+    }
+  </div>
+  {
+    images.length > 1 && images.length < 9 && (
+      <div class="flex justify-center mt-2" data-dots hidden>
+        {images.map((_, i) => (
+          <button type="button" class="gallery-dot p-1.5" aria-label={`Show image ${i + 1} of ${images.length}`}>
+            <span class="block h-1.5 w-1.5 rounded-full bg-[var(--muted)] transition-all" />
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {
+    images.length > 8 && (
+      <p class="text-center text-xs text-[var(--muted)] mt-2" data-count aria-live="polite" hidden>
+        1 / {images.length}
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .gallery-track {
+    scrollbar-width: none;
+  }
+  .gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery-dot[aria-current="true"] span {
+    width: 1.25rem;
+    background: var(--sec);
+  }
+</style>
+
+<script>
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const gallery of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
+    const track = gallery.querySelector<HTMLElement>("[data-track]")!;
+    const arrows = gallery.querySelectorAll<HTMLButtonElement>("[data-step]");
+    const dotRow = gallery.querySelector<HTMLElement>("[data-dots]");
+    const count = gallery.querySelector<HTMLElement>("[data-count]");
+    if (!arrows.length) continue;
+    const dots = gallery.querySelectorAll<HTMLButtonElement>("[data-dots] button");
+    const total = track.children.length;
+
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const show = (index: number) =>
+      track.scrollTo({
+        left: index * track.clientWidth,
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      });
+    const update = () => {
+      const index = current();
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === index)));
+      arrows[0].disabled = index <= 0;
+      arrows[1].disabled = index >= total - 1;
+      if (count) count.textContent = `${index + 1} / ${total}`;
+    };
+
+    arrows.forEach((button) => {
+      button.hidden = false;
+      button.addEventListener("click", () => show(current() + Number(button.dataset.step)));
+    });
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    if (dotRow) dotRow.hidden = false;
+    if (count) count.hidden = false;
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+</script>

@@ -172,7 +172,8 @@ export interface Project {
   kind: string;
   description: string;
   tags: string[];
-  image: string;
+  /** The first image is the cover. */
+  images: { src: string; alt: string }[];
   code?: string;
   live?: string;
 }
@@ -184,7 +185,13 @@ export const projects: Project[] = [
     description:
       "AI customer replies for WhatsApp, Instagram, Telegram and web chat, answering from each business's own knowledge with human handoff.",
     tags: [".NET", "LLMs", "RAG", "MCP"],
-    image: "images/projects/revoplyai.webp",
+    images: [
+      { src: "images/projects/revoplyai/overview.webp", alt: "How RevoplyAI turns business knowledge into answers" },
+      { src: "images/projects/revoplyai/inbox.webp", alt: "Unified inbox for all channels" },
+      { src: "images/projects/revoplyai/chat.webp", alt: "Assistant answering a product question with a photo" },
+      { src: "images/projects/revoplyai/automations.webp", alt: "Automation flow builder" },
+      { src: "images/projects/revoplyai/channels.webp", alt: "Messaging channels page" },
+    ],
     live: "https://revoplyai.com",
   },
   {
@@ -193,7 +200,28 @@ export const projects: Project[] = [
     description:
       "Product price discovery platform with watch lists, bulk pricing, a trader network and an admin control panel.",
     tags: [".NET", "Angular", "Flutter", "SQL"],
-    image: "images/projects/mobility-intel.webp",
+    images: [
+      { src: "images/projects/mobility-intel/products.webp", alt: "Product price list with filters" },
+      { src: "images/projects/mobility-intel/dashboard.webp", alt: "Dashboard with watch list and price charts" },
+      { src: "images/projects/mobility-intel/bulk-upload.webp", alt: "Bulk pricing upload steps" },
+      { src: "images/projects/mobility-intel/bulk-pricing.webp", alt: "Bulk pricing results" },
+      { src: "images/projects/mobility-intel/networking.webp", alt: "Trader networking feed" },
+      { src: "images/projects/mobility-intel/new-post.webp", alt: "Writing a networking post" },
+      { src: "images/projects/mobility-intel/mobile-signup.webp", alt: "Mobile app sign-up screens" },
+      { src: "images/projects/mobility-intel/mobile-pricing.webp", alt: "Mobile app home, pricing and watch list" },
+      { src: "images/projects/mobility-intel/mobile-compare.webp", alt: "Mobile app price comparison and history" },
+      { src: "images/projects/mobility-intel/mobile-networking.webp", alt: "Mobile app networking screens" },
+      { src: "images/projects/mobility-intel/mobile-profile.webp", alt: "Mobile app profile and menu" },
+      { src: "images/projects/mobility-intel/admin.webp", alt: "Admin panel: product models" },
+      { src: "images/projects/mobility-intel/admin-models.webp", alt: "Admin panel: model health" },
+      { src: "images/projects/mobility-intel/admin-specifications.webp", alt: "Admin panel: product specifications" },
+      { src: "images/projects/mobility-intel/admin-attributes.webp", alt: "Admin panel: attribute definitions" },
+      { src: "images/projects/mobility-intel/admin-resources.webp", alt: "Admin panel: price source monitoring" },
+      { src: "images/projects/mobility-intel/database.webp", alt: "Database design diagram" },
+      { src: "images/projects/mobility-intel/monitoring.webp", alt: "AWS CloudWatch production dashboard" },
+      { src: "images/projects/mobility-intel/website.webp", alt: "Mobility Intel website" },
+      { src: "images/projects/mobility-intel/website-full.webp", alt: "Mobility Intel website, full page" },
+    ],
     code: "https://github.com/hasanrihawi?tab=repositories&q=MobilityIntel",
   },
   {
@@ -202,7 +230,19 @@ export const projects: Project[] = [
     description:
       "Microservices platform on AWS for identity verification, with single sign-on, analytics and production monitoring.",
     tags: ["AWS", "Docker", "Microservices", "Elasticsearch"],
-    image: "images/projects/identity-saas.svg",
+    images: [
+      { src: "images/projects/identity-saas/ready-to-scan.webp", alt: "Ready to scan an ID document" },
+      { src: "images/projects/identity-saas/scanning.webp", alt: "Scanning in progress" },
+      { src: "images/projects/identity-saas/passed.webp", alt: "Document passed with scan summary" },
+      { src: "images/projects/identity-saas/search.webp", alt: "Searching past scans" },
+      { src: "images/projects/identity-saas/authentication-checks.webp", alt: "Authentication checks for a scan" },
+      { src: "images/projects/identity-saas/reference-view.webp", alt: "Scanned document compared with reference images" },
+      { src: "images/projects/identity-saas/report.webp", alt: "Authentication report" },
+      { src: "images/projects/identity-saas/report-checks.webp", alt: "Report with white, ultraviolet and infrared checks" },
+      { src: "images/projects/identity-saas/overview.svg", alt: "Illustration of the microservices architecture" },
+      { src: "images/projects/identity-saas/sso.svg", alt: "Illustration of single sign-on" },
+      { src: "images/projects/identity-saas/monitoring.svg", alt: "Illustration of service monitoring" },
+    ],
   },
   {
     title: "IDScan Digital Onboarding",
@@ -210,7 +250,21 @@ export const projects: Project[] = [
     description:
       "ID document scanning and verification journeys delivered to banks and large enterprises, on the web, desktop and kiosks.",
     tags: ["C#", "Web API", "Angular", "WPF"],
-    image: "images/projects/onboarding.svg",
+    images: [
+      { src: "images/projects/onboarding/scan-id.webp", alt: "Prompt to scan an ID document" },
+      { src: "images/projects/onboarding/select-scanner.webp", alt: "Selecting a scanner" },
+      { src: "images/projects/onboarding/scanning.webp", alt: "Scanning in progress" },
+      { src: "images/projects/onboarding/scan-back.webp", alt: "Prompt to scan the back of the document" },
+      { src: "images/projects/onboarding/front-and-back.webp", alt: "Front and back of a document captured" },
+      { src: "images/projects/onboarding/additional-documents.webp", alt: "Additional documents captured" },
+      { src: "images/projects/onboarding/secure-transfer.webp", alt: "Secure transfer of the scans" },
+      { src: "images/projects/onboarding/complete.webp", alt: "Scanning complete" },
+      { src: "images/projects/onboarding/report.webp", alt: "Authentication report" },
+      { src: "images/projects/onboarding/checks.webp", alt: "Document security checks under white, ultraviolet and infrared light" },
+      { src: "images/projects/onboarding/overview.svg", alt: "Illustration of ID document scanning" },
+      { src: "images/projects/onboarding/journey.svg", alt: "Illustration of the onboarding journey" },
+      { src: "images/projects/onboarding/channels.svg", alt: "Illustration of web, desktop and kiosk channels" },
+    ],
   },
   {
     title: "CareDirector",
@@ -218,7 +272,18 @@ export const projects: Project[] = [
     description:
       "Cloud-hosted SaaS for care providers: records, scheduling and configurable business rules in a regulated domain.",
     tags: [".NET Core", "AWS", "React", "Angular"],
-    image: "images/projects/caredirector.svg",
+    images: [
+      { src: "images/projects/caredirector/dashboard.webp", alt: "Dashboard of dependency levels against planned and delivered hours" },
+      { src: "images/projects/caredirector/schedule.webp", alt: "Provider schedule" },
+      { src: "images/projects/caredirector/diary.webp", alt: "Provider diary" },
+      { src: "images/projects/caredirector/availability.webp", alt: "Staff availability planner" },
+      { src: "images/projects/caredirector/condition-builder.webp", alt: "Condition builder for data views" },
+      { src: "images/projects/caredirector/customizations.webp", alt: "Customization tools" },
+      { src: "images/projects/caredirector/system-management.webp", alt: "System management tools" },
+      { src: "images/projects/caredirector/staff-record.webp", alt: "Staff record with a test user" },
+      { src: "images/projects/caredirector/users.webp", alt: "System users list" },
+      { src: "images/projects/caredirector/sign-in.webp", alt: "Sign-in page" },
+    ],
     live: "https://caredirector.us",
   },
 ];
