@@ -3,10 +3,10 @@ import SectionHeading from "./sectionHeading.astro";
 import { about } from "@/data/profile";
 ---
 
-<section id="about" class="py-12 border-t border-[#ffffff10]">
+<section id="about" class="py-12 border-t border-[var(--divider)]">
   <div class="max-w-5xl mx-auto">
     <SectionHeading eyebrow="Who I am" title="About" />
-    <div class="grid md:grid-cols-2 gap-6 text-[var(--white-icon)] leading-relaxed">
+    <div class="grid md:grid-cols-2 gap-6 text-[var(--muted)] leading-relaxed">
       {about.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>

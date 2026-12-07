@@ -8,7 +8,7 @@ export const profile = {
   title: ["Software Architect", "& AI Builder"],
   jobTitle: "Software Architect",
   location: "Mersin, Türkiye",
-  email: "h.rihawi.tr@hotmail.com",
+  email: "me@hasanrihavi.dev",
   summary:
     "Software architect with 12 years of experience designing and delivering cloud-native software and SaaS products. Co-founder of RevoplyAI.",
   description:

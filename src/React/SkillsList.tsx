@@ -30,13 +30,13 @@ const SkillsList = ({ services }: { services: Service[] }) => {
 
   return (
     <div className="text-left pt-3 md:pt-9 w-full lg:w-auto">
-      <h2 className="text-[var(--white)] text-3xl md:text-4xl font-semibold md:mb-6">
+      <h2 className="text-[var(--text)] text-3xl md:text-4xl font-semibold md:mb-6">
         What I do
       </h2>
       <ul className="space-y-4 mt-4 text-lg">
         {services.map(({ id, title, items }) => (
           <li key={id} className="w-full">
-            <div className="lg:w-[440px] w-full bg-[#1414149c] rounded-2xl text-left border border-[var(--white-icon-tr)] overflow-hidden">
+            <div className="lg:w-[440px] w-full bg-[var(--card)] rounded-2xl text-left border border-[var(--line)] overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleItem(id)}
@@ -44,11 +44,11 @@ const SkillsList = ({ services }: { services: Service[] }) => {
                 className="flex w-full items-center gap-3 p-4 cursor-pointer text-left"
               >
                 {CategoryIcons[id]}
-                <span className="flex-grow text-[var(--white)] text-base md:text-lg">{title}</span>
+                <span className="flex-grow text-[var(--text)] text-base md:text-lg">{title}</span>
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className={`w-6 h-6 text-[var(--white)] transition-transform shrink-0 ${openItem === id ? "rotate-180" : ""}`}
+                  className={`w-6 h-6 text-[var(--text)] transition-transform shrink-0 ${openItem === id ? "rotate-180" : ""}`}
                 >
                   <path d="M12 13.17l4.95-4.95 1.41 1.42L12 16 5.64 9.64l1.41-1.42z" />
                 </svg>
@@ -58,7 +58,7 @@ const SkillsList = ({ services }: { services: Service[] }) => {
                   openItem === id ? "max-h-[500px] pb-4 opacity-100" : "max-h-0 opacity-0"
                 }`}
               >
-                <ul className="space-y-2 text-[var(--white-icon)] text-sm list-disc pl-5">
+                <ul className="space-y-2 text-[var(--muted)] text-sm list-disc pl-5">
                   {items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

@@ -2,16 +2,16 @@
 import SectionHeading from "./sectionHeading.astro";
 import { certifications, education } from "@/data/profile";
 
-const card = "rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-4";
+const card = "rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4";
 ---
 
-<section id="certifications" class="py-12 border-t border-[#ffffff10] text-[var(--white)]">
+<section id="certifications" class="py-12 border-t border-[var(--divider)] text-[var(--text)]">
   <div class="max-w-5xl mx-auto">
     <SectionHeading eyebrow="Learning" title="Certifications & Education" />
     <div class="grid md:grid-cols-2 gap-3">
       <div class={`${card} md:col-span-2`}>
         <p class="font-medium">{education.degree}</p>
-        <p class="text-sm text-[var(--white-icon)] mt-1">{education.school} · {education.period}</p>
+        <p class="text-sm text-[var(--muted)] mt-1">{education.school} · {education.period}</p>
       </div>
       {
         certifications.map((cert) => (
@@ -25,7 +25,7 @@ const card = "rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-
                 cert.name
               )}
             </p>
-            <p class="text-sm text-[var(--white-icon)] mt-1">{cert.detail}</p>
+            <p class="text-sm text-[var(--muted)] mt-1">{cert.detail}</p>
           </div>
         ))
       }

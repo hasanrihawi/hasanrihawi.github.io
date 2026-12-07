@@ -3,23 +3,23 @@ import SectionHeading from "./sectionHeading.astro";
 import { experience } from "@/data/profile";
 ---
 
-<section id="experience" class="py-12 border-t border-[#ffffff10] text-[var(--white)]">
+<section id="experience" class="py-12 border-t border-[var(--divider)] text-[var(--text)]">
   <div class="max-w-5xl mx-auto">
     <SectionHeading eyebrow="Where I've worked" title="Experience" />
-    <ol class="border-l border-[#ffffff18] ml-1.5">
+    <ol class="border-l border-[var(--divider)] ml-1.5">
       {
         experience.map((job) => (
           <li class="relative pl-6 md:pl-8 pb-10 last:pb-0">
             <span class="absolute -left-[6.5px] top-2 size-3 rounded-full bg-[var(--sec)]" />
             <div class="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1 md:gap-4">
               <h4 class="text-xl md:text-2xl font-semibold">{job.role}</h4>
-              <span class="text-sm text-[var(--white-icon)] md:whitespace-nowrap">{job.period}</span>
+              <span class="text-sm text-[var(--muted)] md:whitespace-nowrap">{job.period}</span>
             </div>
             <p class="text-sm mt-1">
               <span class="text-[var(--sec)] font-medium">{job.company}</span>
-              <span class="text-[var(--white-icon)]"> · {job.place}</span>
+              <span class="text-[var(--muted)]"> · {job.place}</span>
             </p>
-            <ul class="mt-3 space-y-1.5 text-[var(--white-icon)] text-sm md:text-base list-disc pl-4">
+            <ul class="mt-3 space-y-1.5 text-[var(--muted)] text-sm md:text-base list-disc pl-4">
               {job.points.map((point) => <li>{point}</li>)}
             </ul>
           </li>

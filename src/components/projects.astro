@@ -3,10 +3,10 @@ import SectionHeading from "./sectionHeading.astro";
 import { asset, openSource, projects } from "@/data/profile";
 
 const button =
-  "text-sm px-4 py-2 rounded-xl border border-[var(--white-icon-tr)] bg-[#1414149c] text-[var(--white)] hover:bg-[var(--white-icon-tr)] transition";
+  "text-sm px-4 py-2 rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:bg-[var(--line)] transition";
 ---
 
-<section id="projects" class="py-12 border-t border-[#ffffff10] text-[var(--white)]">
+<section id="projects" class="py-12 border-t border-[var(--divider)] text-[var(--text)]">
   <div class="max-w-5xl mx-auto">
     <SectionHeading eyebrow="My work" title="Projects" />
 
@@ -14,7 +14,7 @@ const button =
       {
         projects.map((project, index) => (
           <article class:list={["group flex flex-col", index === 0 && "md:col-span-2"]}>
-            <div class="rounded-2xl overflow-hidden border border-[var(--white-icon-tr)] mb-4">
+            <div class="rounded-2xl overflow-hidden border border-[var(--line)] mb-4">
               <img
                 src={asset(project.image)}
                 alt={`${project.title} illustration`}
@@ -27,10 +27,10 @@ const button =
             </div>
             <h4 class="text-2xl font-semibold">{project.title}</h4>
             <p class="text-sm text-[var(--sec)] mt-1">{project.kind}</p>
-            <p class="text-[var(--white-icon)] text-sm md:text-base mt-2">{project.description}</p>
+            <p class="text-[var(--muted)] text-sm md:text-base mt-2">{project.description}</p>
             <ul class="flex flex-wrap gap-2 mt-3">
               {project.tags.map((tag) => (
-                <li class="text-xs px-3 py-1 rounded-full bg-[var(--white-icon-tr)] text-[var(--white-icon)]">
+                <li class="text-xs px-3 py-1 rounded-full bg-[var(--line)] text-[var(--muted)]">
                   {tag}
                 </li>
               ))}
@@ -62,10 +62,10 @@ const button =
             href={repo.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-4 hover:bg-[var(--white-icon-tr)] transition"
+            class="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4 hover:bg-[var(--line)] transition"
           >
             <span class="block font-medium">{repo.name} ↗</span>
-            <span class="block text-sm text-[var(--white-icon)] mt-1">{repo.text}</span>
+            <span class="block text-sm text-[var(--muted)] mt-1">{repo.text}</span>
           </a>
         ))
       }

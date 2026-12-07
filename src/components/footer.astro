@@ -6,14 +6,14 @@ import { profile } from "@/data/profile";
 const currentYear = new Date().getFullYear();
 // The like counter only appears once Firebase is configured (see .env.example).
 const likesEnabled = Boolean(import.meta.env.PUBLIC_FIREBASE_PROJECT_ID);
-const credit = "hover:text-[var(--white)] transition";
+const credit = "hover:text-[var(--text)] transition";
 ---
 
-<footer class="w-full py-12 border-t border-[#ffffff10]">
+<footer class="w-full py-12 border-t border-[var(--divider)]">
   <div class="max-w-5xl mx-auto flex flex-col items-center gap-6">
     <SocialLinks />
     {likesEnabled && <LikeButton client:visible />}
-    <p class="text-center text-sm text-[var(--white-icon)]">
+    <p class="text-center text-sm text-[var(--muted)]">
       © {currentYear} {profile.name}
       <br />
       <!-- The template's MIT license requires keeping this credit. -->

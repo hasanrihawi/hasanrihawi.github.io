@@ -22,7 +22,7 @@ const icons: Record<(typeof socials)[number]["id"], string> = {
         rel="noopener noreferrer"
         aria-label={link.label}
         title={link.label}
-        class="text-[var(--white-icon)] hover:text-white transition duration-300 ease-in-out border border-[var(--white-icon-tr)] p-3 rounded-xl bg-[#1414149c] hover:bg-[var(--white-icon-tr)]"
+        class="text-[var(--muted)] hover:text-[var(--text)] transition duration-300 ease-in-out border border-[var(--line)] p-3 rounded-xl bg-[var(--card)] hover:bg-[var(--line)]"
       >
         <svg viewBox="0 0 24 24" fill="currentColor" class="size-7" set:html={icons[link.id]} />
       </a>

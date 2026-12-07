@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/montserrat";
+import ThemeToggle from "@/components/themeToggle.astro";
 import { asset, profile, socials } from "@/data/profile";
 
 const title = `${profile.name} | ${profile.jobTitle}`;
@@ -24,6 +25,21 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={profile.description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Runs before the page paints, so the wrong theme never flashes. -->
+    <script is:inline>
+      (() => {
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
     <link rel="canonical" href={siteUrl} />
     <meta property="og:title" content={title} />
@@ -36,18 +52,41 @@ const jsonLd = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <ThemeToggle />
     <slot />
   </body>
 </html>
 
 <style is:global>
+  /* Dark is the base theme; light overrides it. */
   :root {
+    color-scheme: dark;
     --background: #101010;
     --component-bg: #161616ee;
+    --card: #1414149c;
+    --divider: #ffffff14;
+    --line: #f3f3f310;
+    --text: #dfdfdf;
+    --muted: #f3f3f398;
     --sec: #a476ff;
-    --white: #dfdfdf;
-    --white-icon: #f3f3f398;
-    --white-icon-tr: #f3f3f310;
+    --shine: #eee5ff;
+    --on-accent: #101010;
+    --indicator: #a9ff5b;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --background: #f7f6fa;
+    --component-bg: #ffffffee;
+    --card: #ffffff;
+    --divider: #1b152a1a;
+    --line: #1b152a1f;
+    --text: #1c1a22;
+    --muted: #55515f;
+    --sec: #6b3fd1;
+    --shine: #a987f5;
+    --on-accent: #ffffff;
+    --indicator: #3f8f14;
   }
 
   * {
