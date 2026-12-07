@@ -1,0 +1,83 @@
+---
+import SectionHeading from "./sectionHeading.astro";
+import { profile } from "@/data/profile";
+
+// With a Formspree form id the form posts to Formspree; without one it opens
+// the visitor's email app with the message filled in.
+const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
+const field =
+  "px-4 py-2 bg-[#1414149c] text-[var(--white)] border border-[var(--white-icon-tr)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--sec)]";
+---
+
+<section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <SectionHeading eyebrow="Let's talk" title="Contact" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="text-[var(--white-icon)] space-y-3">
+        <p>Have a role, a project or a question in mind? Feel free to reach out.</p>
+        <p>Location: <span class="text-[var(--white)]">{profile.location}</span></p>
+        <p>
+          Email:{" "}
+          <a class="text-[var(--white)] hover:text-[var(--sec)] break-all" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <form
+          id="contact-form"
+          action={formId ? `https://formspree.io/f/${formId}` : `mailto:${profile.email}`}
+          method="POST"
+          data-mode={formId ? "formspree" : "mailto"}
+          class="flex flex-col gap-4"
+        >
+          <input type="text" name="from_name" placeholder="Name" aria-label="Name" required class={field} />
+          <input type="email" name="reply_to" placeholder="Email" aria-label="Email" required class={field} />
+          <textarea name="message" placeholder="Message" aria-label="Message" rows="6" required class={`${field} resize-none`}></textarea>
+          <button
+            type="submit"
+            class="px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg border border-[var(--white-icon-tr)] opacity-70 hover:opacity-100 transition-opacity"
+          >
+            {formId ? "Send message" : "Write email"}
+          </button>
+        </form>
+        <p id="form-message" role="status" class="hidden mt-4 text-center text-[var(--white)] text-lg">
+          ✅ Thank you for your message!
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const done = document.getElementById("form-message")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+
+    if (form.dataset.mode === "mailto") {
+      const subject = encodeURIComponent(`Portfolio message from ${data.get("from_name")}`);
+      const body = encodeURIComponent(`${data.get("message")}\n\nReply to: ${data.get("reply_to")}`);
+      window.location.href = `${form.getAttribute("action")}?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`Form request failed: ${response.status}`);
+      form.reset();
+      form.style.display = "none";
+      done.classList.remove("hidden");
+    } catch (error) {
+      console.error(error);
+      alert("There was a problem sending your message.");
+    }
+  });
+</script>

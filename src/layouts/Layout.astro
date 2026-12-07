@@ -1,0 +1,87 @@
+---
+import "@fontsource-variable/montserrat";
+import { asset, profile, socials } from "@/data/profile";
+
+const title = `${profile.name} | ${profile.jobTitle}`;
+const siteUrl = new URL(asset(""), Astro.site).href;
+const ogImage = new URL(asset("og.image.png"), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.jobTitle,
+  description: profile.description,
+  url: siteUrl,
+  image: ogImage,
+  sameAs: socials.filter((s) => s.id !== "email").map((s) => s.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
+    <link rel="canonical" href={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --background: #101010;
+    --component-bg: #161616ee;
+    --sec: #a476ff;
+    --white: #dfdfdf;
+    --white-icon: #f3f3f398;
+    --white-icon-tr: #f3f3f310;
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  @media (min-width: 768px) {
+    section[id]:not(#home) {
+      scroll-margin-top: 3.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: 70px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll,
+    .shiny-sec {
+      animation: none !important;
+    }
+  }
+</style>
