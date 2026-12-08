@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/montserrat";
+import Analytics from "@/components/analytics.astro";
 import { asset, profile, socials } from "@/data/profile";
 
 const title = `${profile.name} | ${profile.jobTitle}`;
@@ -62,6 +63,7 @@ const jsonLd = {
   <body class="bg-page text-ink antialiased">
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
+    <Analytics />
   </body>
 </html>
 

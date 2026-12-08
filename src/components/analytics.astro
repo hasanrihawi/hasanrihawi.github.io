@@ -1,0 +1,39 @@
+<script>
+  import { analytics } from "@/data/analytics";
+
+  // The library is only downloaded where visits are counted.
+  async function start() {
+    const { default: posthog } = await import("posthog-js");
+    posthog.init(analytics.token, {
+      api_host: analytics.host,
+      defaults: "2026-08-30",
+      // Nothing is stored on the visitor's device, so each page load is a new visitor.
+      persistence: "memory",
+      disable_session_recording: true,
+      disable_surveys: true,
+    });
+
+    // Named events for the clicks that matter on a portfolio.
+    document.addEventListener(
+      "click",
+      (event) => {
+        const el = (event.target as Element).closest<HTMLElement>("a[href], [data-copy]");
+        if (!el) return;
+        const section = el.closest("section[id], header, footer");
+        const where = section?.id || section?.tagName.toLowerCase() || "page";
+        if (el.dataset.copy) return posthog.capture("email_copied", { where });
+
+        const link = el as HTMLAnchorElement;
+        if (link.hasAttribute("download")) posthog.capture("cv_downloaded", { where });
+        else if (link.protocol === "mailto:") posthog.capture("email_clicked", { where });
+        else if (link.protocol.startsWith("http") && link.hostname !== location.hostname)
+          posthog.capture("outbound_link_clicked", { where, url: link.href });
+      },
+      { capture: true },
+    );
+  }
+
+  if (analytics.token && analytics.hostnames.includes(location.hostname)) {
+    start().catch(() => {}); // Counting visits must never break the page.
+  }
+</script>
