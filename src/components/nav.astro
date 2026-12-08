@@ -1,201 +1,205 @@
 ---
-interface NavItem {
-  label: string;
-  href: string;
-  icon: string;
-}
+import Icon from "./icon.astro";
+import ThemeToggle from "./themeToggle.astro";
+import { asset, profile } from "@/data/profile";
 
-const navItems: NavItem[] = [
-  {
-    label: "Home",
-    href: "#home",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21 20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9.48907C3 9.18048 3.14247 8.88917 3.38606 8.69972L11.3861 2.47749C11.7472 2.19663 12.2528 2.19663 12.6139 2.47749L20.6139 8.69972C20.8575 8.88917 21 9.18048 21 9.48907V20ZM19 19V9.97815L12 4.53371L5 9.97815V19H19Z"></path></svg>`,
-  },
-  {
-    label: "About",
-    href: "#about",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 22a8 8 0 1 1 16 0h-2a6 6 0 0 0-12 0H4Z"></path></svg>`,
-  },
-  {
-    label: "Experience",
-    href: "#experience",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5V3h8v2h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5ZM4 14v5h16v-5H4Zm0-2h16V7H4v5Z"></path></svg>`,
-  },
-  {
-    label: "Projects",
-    href: "#projects",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M4 5V19H20V7H11.5858L9.58579 5H4ZM12.4142 5H21C21.5523 5 22 5.44772 22 6V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3H10.4142L12.4142 5Z"></path></svg>`,
-  },
-  {
-    label: "Contact",
-    href: "#contact",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M21.7267 2.95694L16.2734 22.0432C16.1225 22.5716 15.7979 22.5956 15.5563 22.1126L11 13L1.9229 9.36919C1.41322 9.16532 1.41953 8.86022 1.95695 8.68108L21.0432 2.31901C21.5716 2.14285 21.8747 2.43866 21.7267 2.95694ZM19.0353 5.09647L6.81221 9.17085L12.4488 11.4255L15.4895 17.5068L19.0353 5.09647Z"></path></svg>`,
-  },
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 ---
 
-<div class="flex justify-center w-full">
-  <nav
-    id="main-nav"
-    class="fixed left-1/2 -translate-x-1/2 z-[100] bg-[var(--background)] border border-1 border-transparent backdrop-blur-xl transition-all duration-500 ease-in-out md:top-6 md:bottom-auto bottom-0 w-[80%]"
-  >
-    <div class="container mx-auto flex justify-center items-center p-3">
-      <ul
-        class="flex w-full justify-between md:space-x-6 md:justify-center md:gap-10 gap-1"
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-[100]">
+  <nav class="container-site flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="#home" class="group flex items-center gap-2.5 font-semibold tracking-tight text-ink" aria-label={`${profile.name}, back to top`}>
+      <span class="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-surface text-[13px] font-bold text-accent transition-colors group-hover:border-accent">
+        HR
+      </span>
+      <span class="hidden sm:inline md:hidden lg:inline whitespace-nowrap">{profile.name}</span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-1 rounded-full border border-line p-1 nav-pill">
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      {
+        profile.cvFile && (
+          <span class="hidden md:inline-flex">
+            <a href={asset(profile.cvFile)} download class="btn btn-primary btn-sm">
+              <Icon name="download" size={16} />
+              Download CV
+            </a>
+          </span>
+        )
+      }
+      <button
+        type="button"
+        class="md:hidden flex size-9 items-center justify-center rounded-lg border border-line text-ink"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-button
       >
-        {
-          navItems.map((item) => (
-            <li class="flex-1 md:flex-none">
-              <a
-                href={item.href}
-                class="flex flex-col items-center gap-1 text-[var(--muted)] transition-colors text-xs md:text-base relative group"
-              >
-                <div class="absolute -left-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all duration-300 scale-0 opacity-0 bg-[var(--indicator)] nav-indicator hidden md:block" />
-                <span class="md:hidden flex items-center justify-center w-6 h-6">
-                  <fragment set:html={item.icon} />
-                </span>
-                <span class="hidden md:inline-block">{item.label}</span>
-                <span class="md:hidden">{item.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+        <Icon name="menu" size={18} class="menu-open" />
+        <Icon name="x" size={18} class="menu-close hidden" />
+      </button>
     </div>
   </nav>
-</div>
+
+  <div id="mobile-menu" class="mobile-menu md:hidden" hidden>
+    <ul class="container-site flex flex-col pb-5 pt-1">
+      {
+        navItems.map((item) => (
+          <li>
+            <a href={item.href} class="nav-link-mobile">
+              {item.label}
+              <Icon name="arrow-right" size={16} class="text-subtle" />
+            </a>
+          </li>
+        ))
+      }
+      {
+        profile.cvFile && (
+          <li class="pt-4">
+            <a href={asset(profile.cvFile)} download class="btn btn-primary w-full">
+              <Icon name="download" size={16} />
+              Download CV
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</header>
+
 <style>
-  nav {
-    transform: translateX(-50%);
-    background-color: var(--background);
+  .site-header {
+    border-bottom: 1px solid transparent;
     transition:
-      background-color 0.3s ease,
-      border-radius 0.3s ease,
-      border-color 0.3s ease;
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      backdrop-filter 0.25s ease;
+  }
+  .site-header.is-scrolled,
+  .site-header.is-open {
+    background-color: var(--nav-bg);
+    border-bottom-color: var(--line);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+  }
+  .nav-pill {
+    background: color-mix(in srgb, var(--surface) 65%, transparent);
+    backdrop-filter: blur(8px);
   }
 
-  nav.scrolling {
-    background-color: var(--component-bg);
-    border-color: var(--divider);
+  .nav-link {
+    position: relative;
+    display: block;
+    padding: 0.4rem 0.9rem;
     border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition:
+      color 0.18s ease,
+      background-color 0.18s ease;
+  }
+  .nav-link:hover {
+    color: var(--text);
+  }
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 9999px;
+    background: var(--accent);
   }
 
-  nav a.active .nav-indicator {
-    transform: translateY(-50%) scale(1);
-    opacity: 1;
+  .mobile-menu {
+    border-top: 1px solid var(--line);
   }
-
-  nav a.active {
-    color: var(--text) !important;
+  .nav-link-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.05rem;
+    font-weight: 550;
+    color: var(--text);
   }
-
-  @media (max-width: 767px) {
-    nav {
-      width: 100% !important;
-      transform: translateX(-50%);
-      bottom: 0;
-      left: 50%;
-      position: fixed;
-      border-radius: 1rem 1rem 0 0;
-      border-color: var(--divider);
-    }
-
-    nav.scrolling {
-      border-radius: 1rem 1rem 0 0;
-      background-color: var(--component-bg);
-    }
-
-    body {
-      padding-bottom: 70px;
-    }
+  .nav-link-mobile.active {
+    color: var(--accent);
   }
 </style>
 
 <script>
-  const nav = document.getElementById("main-nav");
-  const maxScroll = 1000;
-  let rafId: number | null = null;
+  const header = document.getElementById("site-header")!;
+  const button = header.querySelector<HTMLButtonElement>("[data-menu-button]")!;
+  const menu = document.getElementById("mobile-menu")!;
 
-  function updateNav() {
-    if (window.scrollY > 0) {
-      nav?.classList.add("scrolling");
+  // Background blur once the page has scrolled.
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 
-      const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
-      const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
-
-      const minWidth = 660;
-      const maxWidth = window.innerWidth * 0.8;
-      const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
-
-      if (window.innerWidth >= 768) {
-        nav?.style.setProperty("width", `${currentWidth}px`);
-      }
-    } else {
-      nav?.classList.remove("scrolling");
-      nav?.style.setProperty("width", "80%");
+  // Mobile menu.
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    header.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    button.querySelector(".menu-open")!.classList.toggle("hidden", open);
+    button.querySelector(".menu-close")!.classList.toggle("hidden", !open);
+  };
+  button.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      button.focus();
     }
-    rafId = null;
-  }
+  });
+  matchMedia("(min-width: 768px)").addEventListener("change", () => setOpen(false));
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateNav);
-      }
-    },
-    { passive: true }
-  );
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const target = e.currentTarget as HTMLAnchorElement;
-      const targetId = target.getAttribute("href")?.substring(1) || "";
-      const targetElement = document.getElementById(targetId);
-      if (targetElement) {
-        targetElement.scrollIntoView({
-          behavior: "smooth",
+  // Highlight the section in view: a thin band around the middle of the screen.
+  const links = document.querySelectorAll<HTMLAnchorElement>("#site-header a[href^='#']");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.id;
+        links.forEach((link) => {
+          const match = link.getAttribute("href") === `#${id}`;
+          link.classList.toggle("active", match);
+          if (match) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
         });
       }
-    });
-  });
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    // A thin band around the middle of the screen, so tall sections count too.
-    const observerOptions = { rootMargin: "-45% 0px -50% 0px", threshold: 0 };
-
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
-    );
-    sections.forEach((section) => observer.observe(section));
-  });
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+  );
+  document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
 </script>
-
-<style>
-  @media (max-width: 767px) {
-    body {
-      padding-bottom: 70px;
-    }
-  }
-
-  nav a.active {
-    color: var(--text) !important;
-  }
-</style>

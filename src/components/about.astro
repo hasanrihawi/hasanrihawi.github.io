@@ -1,13 +1,42 @@
 ---
-import SectionHeading from "./sectionHeading.astro";
-import { about } from "@/data/profile";
+import Icon from "./icon.astro";
+import { about, dimensions } from "@/data/profile";
+
+const [lead, ...rest] = about;
 ---
 
-<section id="about" class="py-12 border-t border-[var(--divider)]">
-  <div class="max-w-5xl mx-auto">
-    <SectionHeading eyebrow="Who I am" title="About" />
-    <div class="grid md:grid-cols-2 gap-6 text-[var(--muted)] leading-relaxed">
-      {about.map((paragraph) => <p>{paragraph}</p>)}
+<section id="about" class="section divider-top" aria-labelledby="about-title">
+  <div class="container-site">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <header class="lg:col-span-5" data-reveal>
+        <p class="eyebrow mb-4">About me</p>
+        <h2 id="about-title" class="h2 text-ink">
+          From writing the code to <span class="text-gradient">designing the system.</span>
+        </h2>
+      </header>
+      <div class="lg:col-span-7 space-y-6" data-reveal style="--delay: 80ms">
+        <p class="text-lg md:text-xl leading-relaxed text-ink">{lead}</p>
+        {rest.map((paragraph) => <p class="text-base md:text-[17px] leading-relaxed text-muted">{paragraph}</p>)}
+      </div>
     </div>
+
+    <ol class="mt-16 grid gap-4 md:mt-20 md:grid-cols-3 md:gap-5">
+      {
+        dimensions.map((dimension, i) => (
+          <li class="card card-hover p-6 md:p-7" data-reveal style={`--delay: ${i * 90}ms`}>
+            <div class="flex items-center justify-between">
+              <span class="icon-box">
+                <Icon name={dimension.icon} />
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">
+                0{i + 1} · since {dimension.since}
+              </span>
+            </div>
+            <h3 class="h3 mt-6 text-ink">{dimension.title}</h3>
+            <p class="mt-2.5 text-[15px] leading-relaxed text-muted">{dimension.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>

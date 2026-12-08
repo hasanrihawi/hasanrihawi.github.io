@@ -2,7 +2,9 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
+import Highlights from "@/components/highlights.astro";
 import About from "@/components/about.astro";
+import Expertise from "@/components/expertise.astro";
 import Experience from "@/components/experience.astro";
 import Projects from "@/components/projects.astro";
 import Certifications from "@/components/certifications.astro";
@@ -12,9 +14,11 @@ import Footer from "@/components/footer.astro";
 
 <Layout>
   <Nav />
-  <main>
+  <main id="main">
     <Home />
+    <Highlights />
     <About />
+    <Expertise />
     <Experience />
     <Projects />
     <Certifications />

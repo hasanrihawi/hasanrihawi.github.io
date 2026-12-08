@@ -1,0 +1,58 @@
+---
+import Icon from "./icon.astro";
+import { stats } from "@/data/profile";
+
+const [years, team, releases, languages] = stats;
+---
+
+<section id="highlights" class="pb-8 md:pb-12" aria-label="Professional highlights">
+  <div class="container-site">
+    <ul class="bento grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+      <!-- Years: the large tile -->
+      <li class="card card-hover col-span-2 flex flex-col justify-between overflow-hidden p-6 md:p-8 lg:row-span-2" data-reveal>
+        <div class="flex items-start justify-between">
+          <span class="icon-box"><Icon name={years.icon} /></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle">Career path</span>
+        </div>
+        <div class="mt-10 lg:mt-16">
+          <p class="text-6xl md:text-7xl font-bold leading-none tracking-[-0.04em] text-ink">{years.value}</p>
+          <p class="mt-3 text-lg font-semibold text-ink">{years.label}</p>
+          <p class="mt-2 max-w-sm text-[15px] text-muted">{years.detail}</p>
+        </div>
+        <div class="mt-8 flex h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden="true">
+          <span class="w-[38%] bg-[color-mix(in_srgb,var(--accent)_35%,transparent)]"></span>
+          <span class="w-[48%] bg-[color-mix(in_srgb,var(--accent)_65%,transparent)]"></span>
+          <span class="w-[14%] bg-accent"></span>
+        </div>
+        <div class="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-subtle" aria-hidden="true">
+          <span>Engineer</span><span>Architect</span><span>AI</span>
+        </div>
+      </li>
+
+      {
+        [team, releases].map((stat, i) => (
+          <li class="card card-hover flex flex-col p-5 md:p-6" data-reveal style={`--delay: ${(i + 1) * 70}ms`}>
+            <span class="icon-box size-9"><Icon name={stat.icon} size={18} /></span>
+            <p class="mt-6 text-4xl md:text-5xl font-bold leading-none tracking-[-0.04em] text-ink">{stat.value}</p>
+            <p class="mt-2 text-[15px] font-semibold leading-snug text-ink">{stat.label}</p>
+            <p class="mt-1.5 text-[13px] leading-relaxed text-muted">{stat.detail}</p>
+          </li>
+        ))
+      }
+
+      <!-- Languages -->
+      <li class="card card-hover col-span-2 flex flex-col justify-between gap-5 p-5 md:p-6 sm:flex-row sm:items-center" data-reveal style="--delay: 210ms">
+        <div class="flex items-center gap-4">
+          <span class="icon-box size-9"><Icon name={languages.icon} size={18} /></span>
+          <div>
+            <span class="text-4xl md:text-5xl font-bold leading-none tracking-[-0.04em] text-ink">{languages.value}</span>
+            <span class="ml-2 text-[15px] font-semibold text-ink">{languages.label}</span>
+          </div>
+        </div>
+        <ul class="flex flex-wrap gap-2">
+          {languages.detail.split(", ").map((lang) => <li class="chip">{lang}</li>)}
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>

@@ -7,6 +7,12 @@ export const profile = {
   name: "Hasan Rihavi",
   title: ["Software Architect", "& AI Builder"],
   jobTitle: "Software Architect",
+  tagline:
+    "Designing scalable cloud-native systems, leading engineering teams, and building intelligent AI-powered products.",
+  // Shown next to the green dot at the top of the page. Set to "" to hide it.
+  availability: "Working remotely with international teams",
+  timezone: "UTC+3",
+  heroTech: [".NET", "AWS", "Architecture", "Generative AI"],
   location: "Mersin, Türkiye",
   email: "me@hasanrihavi.dev",
   summary:
@@ -26,17 +32,43 @@ export const socials = [
 ] as const;
 
 export const stats = [
-  { value: "13+", label: "years building software" },
-  { value: "7", label: "engineers led and mentored" },
-  { value: "10+", label: "on-premise enterprise releases" },
-  { value: "3", label: "languages: Arabic, English, Turkish" },
-];
+  {
+    value: "13+",
+    label: "years building software",
+    detail: "From full-stack developer to software architect and co-founder.",
+    icon: "clock",
+  },
+  {
+    value: "7",
+    label: "engineers led and mentored",
+    detail: "Team lead for an AWS microservices SaaS platform at GBG.",
+    icon: "users",
+  },
+  {
+    value: "10+",
+    label: "on-premise enterprise releases",
+    detail: "For clients such as Barclays, Santander, Credit Suisse and Three UK.",
+    icon: "rocket",
+  },
+  {
+    value: "3",
+    label: "languages",
+    detail: "Arabic, English, Turkish",
+    icon: "globe",
+  },
+] as const;
 
-export const technologies = [
-  "C#", ".NET", "AWS", "Docker", "Microservices", "RabbitMQ", "SQL Server",
-  "MySQL", "Elasticsearch", "React", "Angular", "TypeScript", "LLMs", "RAG",
-  "MCP", "Claude Code",
-];
+// Enterprise clients named in the experience below.
+export const clients = ["Santander", "Barclays", "Credit Suisse", "UniCredit", "William Hill", "Three", "EE"];
+
+export const skillGroups = [
+  { id: "backend", title: "Backend", icon: "server", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework", "SQL Server"] },
+  { id: "cloud", title: "Cloud & Infrastructure", icon: "cloud", items: ["AWS", "Docker", "CI/CD", "CloudWatch", "Datadog", "Grafana"] },
+  { id: "architecture", title: "Architecture", icon: "layers", items: ["Microservices", "Event-Driven Architecture", "RabbitMQ", "CQRS", "SaaS platforms"] },
+  { id: "frontend", title: "Frontend", icon: "layout", items: ["React", "Angular", "TypeScript"] },
+  { id: "data", title: "Data", icon: "database", items: ["Elasticsearch", "MySQL", "Oracle", "Kibana", "Logstash"] },
+  { id: "ai", title: "Generative AI", icon: "sparkles", items: ["LLMs", "RAG", "MCP", "AI Agents", "Claude Code"] },
+] as const;
 
 export const services = [
   {
@@ -80,6 +112,28 @@ export const services = [
     ],
   },
 ];
+
+// Three roles I have grown through, with the year each one started.
+export const dimensions = [
+  {
+    since: "2014",
+    title: "Software Engineer",
+    text: "Hands-on full-stack development: .NET Web APIs, data access layers, and Angular and React frontends.",
+    icon: "code",
+  },
+  {
+    since: "2019",
+    title: "Software Architect",
+    text: "Designing scalable systems and cloud-native solutions on AWS, and seeing features through to production.",
+    icon: "layers",
+  },
+  {
+    since: "2025",
+    title: "Technical Leader & AI Builder",
+    text: "Leading and mentoring engineers, and building AI products grounded in each business's own knowledge.",
+    icon: "sparkles",
+  },
+] as const;
 
 export const about = [
   "I'm a full-stack engineer with a strong back-end focus, based in Mersin, a quiet city by the sea. I have worked as a software engineer writing the code myself, as a software architect designing features and seeing them through to production, and as a team lead setting objectives and development plans.",
@@ -146,6 +200,7 @@ export const experience = [
   {
     role: "Senior Software Development Engineer",
     company: "GBG PLC",
+    earlier: true,
     period: "Jul 2018 – Feb 2019",
     place: "Chester, United Kingdom",
     points: [
@@ -157,6 +212,7 @@ export const experience = [
   {
     role: "Full Stack Developer",
     company: "IDScan Biometrics",
+    earlier: true,
     period: "Dec 2014 – Jun 2018",
     place: "London, United Kingdom",
     points: [
@@ -170,7 +226,12 @@ export const experience = [
 export interface Project {
   title: string;
   kind: string;
+  /** flagship: full-width feature · large: two per row · compact: three per row */
+  size: "flagship" | "large" | "compact";
   description: string;
+  /** My role and contribution, taken from the experience above. */
+  role?: string;
+  highlights?: string[];
   tags: string[];
   /** The first image is the cover. */
   images: { src: string; alt: string }[];
@@ -183,12 +244,20 @@ export const projects: Project[] = [
   {
     title: "RevoplyAI",
     kind: "Co-founder · Live product",
+    size: "flagship",
     description:
       "AI customer replies for WhatsApp, Instagram, Telegram and web chat, answering from each business's own knowledge with human handoff.",
-    tags: [".NET", "LLMs", "RAG", "MCP"],
+    role: "Co-founder and software architect: product architecture, AI design and engineering.",
+    highlights: [
+      "RAG knowledge base per business, grounded in its services, products and policies",
+      "Agent workflows with MCP tool integrations",
+      "Human handoff, in Arabic and English",
+      "WhatsApp, Instagram, Telegram and web chat in one inbox",
+    ],
+    tags: [".NET", "LLMs", "RAG", "MCP", "AI Agents"],
     images: [
-      { src: "images/projects/revoplyai/app-website.webp", alt: "RevoplyAI website" },
       { src: "images/projects/revoplyai/app-dashboard.webp", alt: "Dashboard with key numbers and channels" },
+      { src: "images/projects/revoplyai/app-website.webp", alt: "RevoplyAI website" },
       { src: "images/projects/revoplyai/app-advisor.webp", alt: "AI Advisor with suggested improvements" },
       { src: "images/projects/revoplyai/app-inbox.webp", alt: "Inbox with the assistant replying (customer details redacted)" },
       { src: "images/projects/revoplyai/app-knowledge-base.webp", alt: "Knowledge base editor" },
@@ -204,6 +273,7 @@ export const projects: Project[] = [
   {
     title: "Mobility Intel",
     kind: "Side project · Web and mobile",
+    size: "large",
     description:
       "Product price discovery platform with watch lists, bulk pricing, a trader network and an admin control panel.",
     tags: [".NET", "Angular", "Flutter", "SQL"],
@@ -235,6 +305,8 @@ export const projects: Project[] = [
   {
     title: "Identity Verification SaaS",
     kind: "GBG · Architect and team lead",
+    size: "large",
+    role: "Led architecture and delivery, and managed a team of seven engineers.",
     description:
       "Microservices platform on AWS for identity verification, with single sign-on, analytics and production monitoring.",
     tags: ["AWS", "Docker", "Microservices", "Elasticsearch"],
@@ -253,6 +325,8 @@ export const projects: Project[] = [
   {
     title: "IDScan Digital Onboarding",
     kind: "GBG / IDScan · Enterprise",
+    size: "large",
+    role: "Designed and maintained the web application; delivered 10+ on-premise releases.",
     description:
       "ID document scanning and verification journeys delivered to banks and large enterprises, on the web, desktop and kiosks.",
     tags: ["C#", "Web API", "Angular", "WPF"],
@@ -274,8 +348,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "ElasticSearch Analytics Studio",
+    title: "Elasticsearch Analytics Studio",
     kind: "GBG / IDScan · Analytics",
+    size: "large",
     description:
       "Analytics for identity verification journeys across tenants: results by journey step, channel and document type. Events flow from AWS into Elasticsearch on Elastic Cloud, chosen for fast aggregations (about 400 ms over 10,000 records), easy scaling and built-in replicas.",
     tags: ["Elasticsearch", "Logstash", "Kibana", "AWS"],
@@ -295,6 +370,8 @@ export const projects: Project[] = [
   {
     title: "CareDirector",
     kind: "Advanced · Health and social care",
+    size: "compact",
+    role: "Delivered features end to end across back-end services and React and Angular frontends.",
     description:
       "Cloud-hosted SaaS for care providers: records, scheduling and configurable business rules in a regulated domain.",
     tags: [".NET Core", "AWS", "React", "Angular"],
@@ -315,6 +392,8 @@ export const projects: Project[] = [
   {
     title: "Document Definition Studio",
     kind: "IDScan · Desktop app",
+    size: "compact",
+    role: "Developed the tool for document experts and data analysts.",
     description:
       "Design tool for adding new document types: draw the markers and segments that guide the IDScan library to recognise a document and extract its data, then test the new type and integrate it into the recognition library.",
     tags: ["C#", "WPF"],
@@ -326,6 +405,7 @@ export const projects: Project[] = [
   {
     title: "Time & Attendance",
     kind: "IDScan · Desktop app",
+    size: "compact",
     description:
       "WPF app with fingerprint login for checking in and out and tracking breaks, with schedules, holidays and monthly reports, backed by a WCF service.",
     tags: ["C#", "WPF", "WCF"],
@@ -350,12 +430,18 @@ export const openSource = [
   },
 ];
 
-export const certifications = [
-  { name: "AWS Certified Solutions Architect – Associate", detail: "Held 2021–2024" },
-  { name: "AWS Certified Developer – Associate", detail: "Held 2020–2023" },
-  { name: "AWS Certified Generative AI Developer – Professional", detail: "In preparation" },
-  { name: "HackerRank: Problem Solving, REST API, SQL, C#", detail: "Skill certificates" },
-  { name: "EF SET English Certificate – C1 Advanced", detail: "2021", href: "https://www.efset.org/cert/7MRTcP" },
+export const certifications: {
+  name: string;
+  issuer: string;
+  detail: string;
+  status?: "progress" | "past";
+  href?: string;
+}[] = [
+  { name: "AWS Certified Generative AI Developer – Professional", issuer: "AWS", detail: "In preparation", status: "progress" },
+  { name: "AWS Certified Solutions Architect – Associate", issuer: "AWS", detail: "Held 2021–2024", status: "past" },
+  { name: "AWS Certified Developer – Associate", issuer: "AWS", detail: "Held 2020–2023", status: "past" },
+  { name: "HackerRank: Problem Solving, REST API, SQL, C#", issuer: "HackerRank", detail: "Skill certificates" },
+  { name: "EF SET English Certificate – C1 Advanced", issuer: "EF SET", detail: "2021", href: "https://www.efset.org/cert/7MRTcP" },
 ];
 
 export const education = {

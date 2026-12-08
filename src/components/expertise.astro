@@ -1,0 +1,81 @@
+---
+import Icon, { type IconName } from "./icon.astro";
+import SectionHeading from "./sectionHeading.astro";
+import { services, skillGroups } from "@/data/profile";
+
+const serviceIcons: Record<string, IconName> = {
+  architecture: "layers",
+  development: "code",
+  ai: "sparkles",
+  leadership: "users",
+};
+---
+
+<section id="expertise" class="section divider-top" aria-labelledby="expertise-title">
+  <div class="container-site">
+    <SectionHeading
+      id="expertise-title"
+      eyebrow="Expertise"
+      title="Architecture first, hands-on always."
+      intro="I design systems and still write the code: from solution architecture on AWS to .NET services, frontends and AI agents."
+    />
+
+    <h3 class="mb-5 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle" data-reveal>What I do</h3>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((service, i) => (
+          <li class="card card-hover flex flex-col p-6" data-reveal style={`--delay: ${i * 70}ms`}>
+            <span class="icon-box">
+              <Icon name={serviceIcons[service.id] ?? "code"} />
+            </span>
+            <h4 class="mt-5 text-[17px] font-semibold tracking-tight text-ink">{service.title}</h4>
+            <ul class="mt-3 space-y-2">
+              {service.items.map((item) => (
+                <li class="flex gap-2.5 text-[14px] leading-snug text-muted">
+                  <Icon name="check" size={15} class="mt-[3px] shrink-0 text-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3 class="mb-5 mt-16 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle" data-reveal>Technology stack</h3>
+    <ul class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {
+        skillGroups.map((group, i) => (
+          <li class="stack-cell bg-surface p-6 md:p-7" data-reveal style={`--delay: ${(i % 3) * 70}ms`}>
+            <div class="flex items-center gap-3">
+              <span class="icon-box size-9">
+                <Icon name={group.icon} size={18} />
+              </span>
+              <h4 class="text-[15px] font-semibold tracking-tight text-ink">{group.title}</h4>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class:list={["chip", group.id === "ai" && "chip-accent"]}>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stack-cell {
+    transition: background-color 0.2s ease;
+  }
+  @media (hover: hover) {
+    .stack-cell:hover {
+      background: var(--surface-2);
+    }
+    .stack-cell:hover .chip:not(.chip-accent) {
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+  }
+</style>

@@ -4,76 +4,92 @@ import { asset, type Project } from "@/data/profile";
 interface Props {
   title: string;
   images: Project["images"];
-  wide?: boolean;
+  /** Show a browser-style top bar with this address, e.g. "revoplyai.com". */
+  chrome?: string;
 }
 
-const { title, images, wide = false } = Astro.props as Props;
+const { title, images, chrome } = Astro.props as Props;
 const arrow =
-  "absolute top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full border border-[var(--line)] bg-[var(--component-bg)] text-[var(--text)] text-lg hover:text-[var(--sec)] transition disabled:opacity-0 disabled:pointer-events-none";
+  "gallery-arrow absolute top-1/2 -translate-y-1/2 size-9 flex items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur transition hover:bg-black/75 disabled:opacity-0 disabled:pointer-events-none";
 ---
 
-<div class="mb-4" data-gallery role="group" aria-roledescription="carousel" aria-label={`${title} images`}>
-  <div class="relative rounded-2xl overflow-hidden border border-[var(--line)]">
-    <!-- Swipe and keyboard scrolling work without JavaScript; the script adds arrows and dots. -->
-    <div class="gallery-track flex overflow-x-auto snap-x snap-mandatory" data-track tabindex="0">
-      {
-        images.map((image) => (
-          <a
-            href={asset(image.src)}
-            target="_blank"
-            rel="noopener"
-            title="View full screen"
-            data-slide
-            class="block w-full shrink-0 snap-start"
-          >
-            <img
-              src={asset(image.src)}
-              alt={image.alt}
-              loading="lazy"
-              class:list={[
-                "w-full object-cover",
-                wide ? "aspect-[16/10] md:aspect-[2/1]" : "aspect-[16/10]",
-              ]}
-            />
-          </a>
-        ))
-      }
-    </div>
+<div class="gallery" data-gallery role="group" aria-roledescription="carousel" aria-label={`${title} images`}>
+  <div class="relative overflow-hidden rounded-[12px] border border-line bg-surface-2">
     {
-      images.length > 1 && (
-        <>
-          <button type="button" class:list={[arrow, "left-2"]} data-step="-1" aria-label="Previous image" hidden>
-            ‹
-          </button>
-          <button type="button" class:list={[arrow, "right-2"]} data-step="1" aria-label="Next image" hidden>
-            ›
-          </button>
-        </>
+      chrome && (
+        <div class="flex items-center gap-3 border-b border-line bg-surface px-3.5 py-2.5" aria-hidden="true">
+          <span class="flex gap-1.5">
+            <span class="size-2.5 rounded-full bg-line-strong" />
+            <span class="size-2.5 rounded-full bg-line-strong" />
+            <span class="size-2.5 rounded-full bg-line-strong" />
+          </span>
+          <span class="mx-auto rounded-md border border-line bg-surface-2 px-3 py-0.5 font-mono text-[11px] text-subtle">{chrome}</span>
+          <span class="w-[42px]" />
+        </div>
       )
     }
+    <div class="relative">
+      <!-- Swipe and keyboard scrolling work without JavaScript; the script adds arrows and dots. -->
+      <div class="gallery-track flex overflow-x-auto snap-x snap-mandatory" data-track tabindex="0" aria-label={`${title} screenshots, scroll sideways`}>
+        {
+          images.map((image) => (
+            <a
+              href={asset(image.src)}
+              target="_blank"
+              rel="noopener"
+              title="View full screen"
+              data-slide
+              class="gallery-slide block w-full shrink-0 snap-start"
+            >
+              <img
+                src={asset(image.src)}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+                width="1920"
+                height="1200"
+                class="aspect-[16/10] w-full object-cover object-top"
+              />
+            </a>
+          ))
+        }
+      </div>
+      {
+        images.length > 1 && (
+          <>
+            <button type="button" class:list={[arrow, "left-3"]} data-step="-1" aria-label="Previous image" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            </button>
+            <button type="button" class:list={[arrow, "right-3"]} data-step="1" aria-label="Next image" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </>
+        )
+      }
+      {
+        images.length > 8 && (
+          <p class="absolute bottom-3 right-3 rounded-md bg-black/60 px-2 py-0.5 font-mono text-[11px] text-white/90 backdrop-blur" data-count aria-live="polite" hidden>
+            1 / {images.length}
+          </p>
+        )
+      }
+    </div>
   </div>
   {
     images.length > 1 && images.length < 9 && (
       <div class="flex justify-center mt-2" data-dots hidden>
         {images.map((_, i) => (
           <button type="button" class="gallery-dot p-1.5" aria-label={`Show image ${i + 1} of ${images.length}`}>
-            <span class="block h-1.5 w-1.5 rounded-full bg-[var(--muted)] transition-all" />
+            <span class="block h-1.5 w-1.5 rounded-full bg-line-strong transition-all" />
           </button>
         ))}
       </div>
     )
   }
-  {
-    images.length > 8 && (
-      <p class="text-center text-xs text-[var(--muted)] mt-2" data-count aria-live="polite" hidden>
-        1 / {images.length}
-      </p>
-    )
-  }
 
   <dialog class="lightbox" aria-label={`${title} images, full screen`} data-lightbox>
     <div class="relative flex h-full w-full items-center justify-center" data-stage>
-      <img class="max-h-full max-w-full object-contain select-none" alt="" draggable="false" data-full />
+      <img class="max-h-full max-w-full object-contain select-none rounded-lg" alt="" draggable="false" data-full />
     </div>
     <button type="button" class="lightbox-button top-3 right-3" aria-label="Close" data-close autofocus>✕</button>
     {
@@ -100,7 +116,7 @@ const arrow =
     max-width: none;
     max-height: none;
     border: 0;
-    background: #0b0b0bf5;
+    background: rgba(6, 8, 14, 0.96);
   }
   .lightbox[open] {
     display: block;
@@ -128,7 +144,7 @@ const arrow =
     font-size: 1.25rem;
   }
   .lightbox-button:hover {
-    color: #d4af6a;
+    background: #1e2233;
   }
   :global(html:has(.lightbox[open])) {
     overflow: hidden;
@@ -142,7 +158,23 @@ const arrow =
   }
   .gallery-dot[aria-current="true"] span {
     width: 1.25rem;
-    background: var(--sec);
+    background: var(--accent);
+  }
+  .gallery-slide img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Arrows show on hover with a mouse, always on touch screens. */
+  @media (hover: hover) {
+    .gallery-arrow {
+      opacity: 0;
+    }
+    .gallery:hover .gallery-arrow:not(:disabled),
+    .gallery:focus-within .gallery-arrow:not(:disabled) {
+      opacity: 1;
+    }
+    .gallery-slide:hover img {
+      transform: scale(1.015);
+    }
   }
 </style>
 

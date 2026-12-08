@@ -1,34 +1,60 @@
 ---
+import Icon from "./icon.astro";
 import SectionHeading from "./sectionHeading.astro";
 import { certifications, education } from "@/data/profile";
 
-const card = "rounded-2xl border border-[var(--line)] bg-[var(--card)] p-4";
+const statusClass = {
+  progress: "chip chip-accent",
+  past: "chip",
+} as const;
 ---
 
-<section id="certifications" class="py-12 border-t border-[var(--divider)] text-[var(--text)]">
-  <div class="max-w-5xl mx-auto">
-    <SectionHeading eyebrow="Learning" title="Certifications & Education" />
-    <div class="grid md:grid-cols-2 gap-3">
-      <div class={`${card} md:col-span-2`}>
-        <p class="font-medium">{education.degree}</p>
-        <p class="text-sm text-[var(--muted)] mt-1">{education.school} · {education.period}</p>
-      </div>
-      {
-        certifications.map((cert) => (
-          <div class={card}>
-            <p class="font-medium">
-              {cert.href ? (
-                <a href={cert.href} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--sec)]">
-                  {cert.name} ↗
-                </a>
-              ) : (
-                cert.name
-              )}
-            </p>
-            <p class="text-sm text-[var(--muted)] mt-1">{cert.detail}</p>
+<section id="certifications" class="section divider-top" aria-labelledby="certifications-title">
+  <div class="container-site">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <SectionHeading id="certifications-title" eyebrow="Learning" title="Certifications & education." />
+        <div class="card p-5 -mt-4 lg:mt-0" data-reveal>
+          <div class="flex items-start gap-4">
+            <span class="icon-box"><Icon name="graduation" /></span>
+            <div>
+              <p class="font-semibold leading-snug text-ink">{education.degree}</p>
+              <p class="mt-1 text-[14px] text-muted">{education.school}</p>
+              <p class="mt-2 font-mono text-[12px] text-subtle">{education.period}</p>
+            </div>
           </div>
-        ))
-      }
+        </div>
+      </div>
+
+      <ul class="lg:col-span-8 divide-y divide-line border-y border-line self-start" data-reveal style="--delay: 80ms">
+        {
+          certifications.map((cert) => (
+            <li class="flex flex-col gap-2 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <div class="flex items-start gap-4">
+                <span class="icon-box size-9 bg-surface">
+                  <Icon name="award" size={18} />
+                </span>
+                <div>
+                  <p class="font-semibold leading-snug text-ink">
+                    {cert.href ? (
+                      <a href={cert.href} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-accent transition-colors">
+                        {cert.name}
+                        <Icon name="arrow-up-right" size={15} class="text-subtle group-hover:text-accent" />
+                      </a>
+                    ) : (
+                      cert.name
+                    )}
+                  </p>
+                  <p class="mt-0.5 text-[13px] text-subtle">{cert.issuer}</p>
+                </div>
+              </div>
+              <span class:list={["ml-[3.25rem] w-fit shrink-0 sm:ml-0", cert.status ? statusClass[cert.status] : "font-mono text-[12px] text-muted"]}>
+                {cert.detail}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>

@@ -2,9 +2,15 @@
 interface Props {
   eyebrow: string;
   title: string;
+  intro?: string;
+  id?: string;
 }
-const { eyebrow, title } = Astro.props;
+const { eyebrow, title, intro, id } = Astro.props;
 ---
 
-<h2 class="text-lg mb-2 shiny-sec w-fit">{eyebrow}</h2>
-<h3 class="text-4xl md:text-5xl font-medium text-[var(--text)] mb-8">{title}</h3>
+<header class="mb-12 md:mb-16 max-w-3xl" data-reveal>
+  <p class="eyebrow mb-4">{eyebrow}</p>
+  <h2 class="h2 text-ink" id={id}>{title}</h2>
+  {intro && <p class="lead mt-5 max-w-2xl">{intro}</p>}
+  <slot />
+</header>
