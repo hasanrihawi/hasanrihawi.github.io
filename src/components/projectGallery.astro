@@ -22,7 +22,8 @@ const arrow =
             href={asset(image.src)}
             target="_blank"
             rel="noopener"
-            title="Open full image"
+            title="View full screen"
+            data-slide
             class="block w-full shrink-0 snap-start"
           >
             <img
@@ -69,9 +70,70 @@ const arrow =
       </p>
     )
   }
+
+  <dialog class="lightbox" aria-label={`${title} images, full screen`} data-lightbox>
+    <div class="relative flex h-full w-full items-center justify-center" data-stage>
+      <img class="max-h-full max-w-full object-contain select-none" alt="" draggable="false" data-full />
+    </div>
+    <button type="button" class="lightbox-button top-3 right-3" aria-label="Close" data-close autofocus>✕</button>
+    {
+      images.length > 1 && (
+        <>
+          <button type="button" class="lightbox-button left-3 top-1/2 -translate-y-1/2" aria-label="Previous image" data-move="-1">
+            ‹
+          </button>
+          <button type="button" class="lightbox-button right-3 top-1/2 -translate-y-1/2" aria-label="Next image" data-move="1">
+            ›
+          </button>
+        </>
+      )
+    }
+    <p class="absolute bottom-3 inset-x-0 px-4 text-center text-sm text-white/80" aria-live="polite" data-caption></p>
+  </dialog>
 </div>
 
 <style>
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: #0b0b0bf5;
+  }
+  .lightbox[open] {
+    display: block;
+  }
+  /* Room for the close button, the arrows and the caption. */
+  .lightbox [data-stage] {
+    padding: 3.75rem 4rem;
+  }
+  @media (max-width: 640px) {
+    .lightbox [data-stage] {
+      padding: 3.75rem 0.5rem;
+    }
+  }
+  .lightbox-button {
+    position: absolute;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid #ffffff33;
+    background: #000000aa;
+    color: #fff;
+    font-size: 1.25rem;
+  }
+  .lightbox-button:hover {
+    color: #d4af6a;
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+
   .gallery-track {
     scrollbar-width: none;
   }
@@ -92,6 +154,66 @@ const arrow =
     const arrows = gallery.querySelectorAll<HTMLButtonElement>("[data-step]");
     const dotRow = gallery.querySelector<HTMLElement>("[data-dots]");
     const count = gallery.querySelector<HTMLElement>("[data-count]");
+
+    // Full-screen viewer. Without JavaScript a slide still opens the image file.
+    const lightbox = gallery.querySelector<HTMLDialogElement>("[data-lightbox]")!;
+    const full = lightbox.querySelector<HTMLImageElement>("[data-full]")!;
+    const caption = lightbox.querySelector<HTMLElement>("[data-caption]")!;
+    const slides = [...gallery.querySelectorAll<HTMLAnchorElement>("[data-slide]")];
+    let viewing = 0;
+    const view = (index: number) => {
+      viewing = (index + slides.length) % slides.length;
+      const alt = slides[viewing].querySelector("img")!.alt;
+      full.src = slides[viewing].href;
+      full.alt = alt;
+      caption.textContent = `${alt} · ${viewing + 1} / ${slides.length}`;
+    };
+
+    slides.forEach((slide, i) =>
+      slide.addEventListener("click", (event) => {
+        // Ctrl, Cmd or Shift click still opens the image in a new tab.
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        view(i);
+        lightbox.showModal();
+      }),
+    );
+    lightbox.querySelector("[data-close]")!.addEventListener("click", () => lightbox.close());
+    lightbox.querySelectorAll<HTMLButtonElement>("[data-move]").forEach((button) =>
+      button.addEventListener("click", () => view(viewing + Number(button.dataset.move))),
+    );
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      view(viewing + (event.key === "ArrowLeft" ? -1 : 1));
+    });
+
+    // Swipe left or right on touch screens; a click beside the image closes.
+    let startX: number | null = null;
+    let swiped = false;
+    const stage = lightbox.querySelector<HTMLElement>("[data-stage]")!;
+    stage.addEventListener("pointerdown", (event) => {
+      startX = event.clientX;
+      swiped = false;
+    });
+    stage.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const moved = event.clientX - startX;
+      startX = null;
+      if (Math.abs(moved) < 50) return;
+      swiped = true;
+      view(viewing + (moved > 0 ? -1 : 1));
+    });
+    stage.addEventListener("click", (event) => {
+      if (event.target === stage && !swiped) lightbox.close();
+    });
+    stage.style.touchAction = "pinch-zoom";
+
+    // Leave the card on the image that was viewed last.
+    lightbox.addEventListener("close", () => {
+      track.scrollTo({ left: viewing * track.clientWidth });
+    });
+
     if (!arrows.length) continue;
     const dots = gallery.querySelectorAll<HTMLButtonElement>("[data-dots] button");
     const total = track.children.length;

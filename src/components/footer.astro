@@ -6,7 +6,6 @@ import { profile } from "@/data/profile";
 const currentYear = new Date().getFullYear();
 // The like counter only appears once Firebase is configured (see .env.example).
 const likesEnabled = Boolean(import.meta.env.PUBLIC_FIREBASE_PROJECT_ID);
-const credit = "hover:text-[var(--text)] transition";
 ---
 
 <footer class="w-full py-12 border-t border-[var(--divider)]">
@@ -15,10 +14,6 @@ const credit = "hover:text-[var(--text)] transition";
     {likesEnabled && <LikeButton client:visible />}
     <p class="text-center text-sm text-[var(--muted)]">
       © {currentYear} {profile.name}
-      <br />
-      <!-- The template's MIT license requires keeping this credit. -->
-      Template by <a class={credit} target="_blank" rel="noopener noreferrer" href="https://github.com/Gothsec">Andres Hernandez</a>,
-      distributed by <a class={credit} target="_blank" rel="noopener noreferrer" href="https://themewagon.com">ThemeWagon</a>
     </p>
   </div>
 </footer>

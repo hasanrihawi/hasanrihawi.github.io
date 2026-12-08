@@ -176,6 +176,7 @@ export interface Project {
   images: { src: string; alt: string }[];
   code?: string;
   live?: string;
+  linkedin?: string;
 }
 
 export const projects: Project[] = [
@@ -223,6 +224,7 @@ export const projects: Project[] = [
       { src: "images/projects/mobility-intel/website-full.webp", alt: "Mobility Intel website, full page" },
     ],
     code: "https://github.com/hasanrihawi?tab=repositories&q=MobilityIntel",
+    linkedin: "https://www.linkedin.com/company/mobilityintelligence/home/",
   },
   {
     title: "Identity Verification SaaS",
@@ -243,6 +245,7 @@ export const projects: Project[] = [
       { src: "images/projects/identity-saas/sso.svg", alt: "Illustration of single sign-on" },
       { src: "images/projects/identity-saas/monitoring.svg", alt: "Illustration of service monitoring" },
     ],
+    live: "https://www.gbg.com/en/verify-identity/document-authentication/",
   },
   {
     title: "IDScan Digital Onboarding",
@@ -261,9 +264,29 @@ export const projects: Project[] = [
       { src: "images/projects/onboarding/complete.webp", alt: "Scanning complete" },
       { src: "images/projects/onboarding/report.webp", alt: "Authentication report" },
       { src: "images/projects/onboarding/checks.webp", alt: "Document security checks under white, ultraviolet and infrared light" },
-      { src: "images/projects/onboarding/overview.svg", alt: "Illustration of ID document scanning" },
-      { src: "images/projects/onboarding/journey.svg", alt: "Illustration of the onboarding journey" },
-      { src: "images/projects/onboarding/channels.svg", alt: "Illustration of web, desktop and kiosk channels" },
+      { src: "images/projects/onboarding/investigate-search.webp", alt: "Investigating past scans (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-checks.webp", alt: "Authentication fields for a scan (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-fields.webp", alt: "Extracted document fields (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-reference.webp", alt: "Reference view for a scan (personal details redacted)" },
+    ],
+  },
+  {
+    title: "ElasticSearch Analytics Studio",
+    kind: "GBG / IDScan · Analytics",
+    description:
+      "Analytics for identity verification journeys across tenants: results by journey step, channel and document type. Events flow from AWS into Elasticsearch on Elastic Cloud, chosen for fast aggregations (about 400 ms over 10,000 records), easy scaling and built-in replicas.",
+    tags: ["Elasticsearch", "Logstash", "Kibana", "AWS"],
+    images: [
+      { src: "images/projects/analytics-studio/overview.webp", alt: "Analytics overview: journeys and results breakdown" },
+      { src: "images/projects/analytics-studio/journeys.webp", alt: "Results by journey step" },
+      { src: "images/projects/analytics-studio/channels.webp", alt: "Results by capture channel" },
+      { src: "images/projects/analytics-studio/documents.webp", alt: "Results by document type" },
+      { src: "images/projects/analytics-studio/demographics.webp", alt: "Channel trend and demographics" },
+      { src: "images/projects/analytics-studio/kibana.webp", alt: "Kibana dashboard used in the proof of concept" },
+      { src: "images/projects/analytics-studio/discover.webp", alt: "Exploring indexed scan records" },
+      { src: "images/projects/analytics-studio/pipeline.webp", alt: "Data pipeline from the tenants to Elasticsearch" },
+      { src: "images/projects/analytics-studio/architecture.webp", alt: "AWS and Elastic Cloud architecture" },
+      { src: "images/projects/analytics-studio/cluster.webp", alt: "Elastic Cloud cluster across three zones" },
     ],
   },
   {
@@ -286,6 +309,29 @@ export const projects: Project[] = [
     ],
     live: "https://caredirector.us",
   },
+  {
+    title: "Document Definition Studio",
+    kind: "IDScan · Desktop app",
+    description:
+      "Design tool for adding new document types: draw the markers and segments that guide the IDScan library to recognise a document and extract its data, then test the new type and integrate it into the recognition library.",
+    tags: ["C#", "WPF"],
+    images: [
+      { src: "images/projects/document-studio/define.webp", alt: "Defining markers and segments on a document (personal details redacted)" },
+      { src: "images/projects/document-studio/test.webp", alt: "Testing a new document type against samples (personal details redacted)" },
+    ],
+  },
+  {
+    title: "Time & Attendance",
+    kind: "IDScan · Desktop app",
+    description:
+      "WPF app with fingerprint login for checking in and out and tracking breaks, with schedules, holidays and monthly reports, backed by a WCF service.",
+    tags: ["C#", "WPF", "WCF"],
+    images: [
+      { src: "images/projects/time-attendance/fingerprint-login.webp", alt: "Fingerprint login screen" },
+      { src: "images/projects/time-attendance/attendance.webp", alt: "Attendance screen with check in, breaks and work time" },
+    ],
+    code: "https://github.com/hasanrihawi/TimeAndAttendance",
+  },
 ];
 
 export const openSource = [
@@ -293,11 +339,6 @@ export const openSource = [
     name: "Otlobly",
     text: "Food-ordering platform with a layered ASP.NET Web API.",
     href: "https://github.com/hasanrihawi/otlobly",
-  },
-  {
-    name: "Time & Attendance",
-    text: "WPF client with fingerprint login, WCF service and reports.",
-    href: "https://github.com/hasanrihawi/TimeAndAttendance",
   },
   {
     name: "Design Patterns",

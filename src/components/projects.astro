@@ -26,7 +26,7 @@ const button =
                 </li>
               ))}
             </ul>
-            {(project.live || project.code) && (
+            {(project.live || project.code || project.linkedin) && (
               <div class="flex gap-2 mt-4">
                 {project.live && (
                   <a class={button} href={project.live} target="_blank" rel="noopener noreferrer">
@@ -36,6 +36,11 @@ const button =
                 {project.code && (
                   <a class={button} href={project.code} target="_blank" rel="noopener noreferrer">
                     View code ↗
+                  </a>
+                )}
+                {project.linkedin && (
+                  <a class={button} href={project.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn page ↗
                   </a>
                 )}
               </div>
