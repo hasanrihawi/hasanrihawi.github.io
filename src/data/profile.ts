@@ -62,11 +62,11 @@ export const stats = [
 export const clients = ["Santander", "Barclays", "Credit Suisse", "UniCredit", "William Hill", "Three", "EE"];
 
 export const skillGroups = [
-  { id: "backend", title: "Backend", icon: "server", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework", "SQL Server"] },
-  { id: "cloud", title: "Cloud & Infrastructure", icon: "cloud", items: ["AWS", "Docker", "CI/CD", "CloudWatch", "Datadog", "Grafana"] },
+  { id: "backend", title: "Backend", icon: "server", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework"] },
+  { id: "cloud", title: "Cloud & Infrastructure", icon: "cloud", items: ["AWS", "Azure", "Docker", "CI/CD", "CloudWatch", "Datadog", "Grafana"] },
   { id: "architecture", title: "Architecture", icon: "layers", items: ["Microservices", "Event-Driven Architecture", "RabbitMQ", "CQRS", "SaaS platforms"] },
   { id: "frontend", title: "Frontend", icon: "layout", items: ["React", "Angular", "TypeScript"] },
-  { id: "data", title: "Data", icon: "database", items: ["Elasticsearch", "MySQL", "Oracle", "Kibana", "Logstash"] },
+  { id: "data", title: "Data", icon: "database", items: ["SQL Server", "Elasticsearch", "MySQL", "Oracle", "Kibana", "Logstash"] },
   { id: "ai", title: "Generative AI", icon: "sparkles", items: ["LLMs", "RAG", "MCP", "AI Agents", "Claude Code"] },
 ] as const;
 
@@ -77,6 +77,7 @@ export const services = [
     items: [
       "Solution architecture and system design",
       "Microservices and SaaS platforms on AWS",
+      "Azure services as part of client delivery",
       "Cloud migration assessment, plans and estimates",
       "Docker, CI/CD, monitoring and load testing",
     ],
@@ -87,7 +88,7 @@ export const services = [
     items: [
       "C#, .NET Core, ASP.NET Web API, Entity Framework",
       "React, TypeScript and Angular frontends",
-      "SQL databases, Elasticsearch, RabbitMQ",
+      "SQL Server, MySQL, Oracle, Elasticsearch, RabbitMQ",
       "Event-driven design and CQRS",
     ],
   },
@@ -437,6 +438,7 @@ export const certifications: {
   status?: "progress" | "past";
   href?: string;
 }[] = [
+  { name: "Microsoft Certified: Azure Solutions Architect Expert", issuer: "Microsoft", detail: "In preparation", status: "progress" },
   { name: "AWS Certified Generative AI Developer – Professional", issuer: "AWS", detail: "In preparation", status: "progress" },
   { name: "AWS Certified Solutions Architect – Associate", issuer: "AWS", detail: "Held 2021–2024", status: "past" },
   { name: "AWS Certified Developer – Associate", issuer: "AWS", detail: "Held 2020–2023", status: "past" },
