@@ -10,7 +10,7 @@ export const profile = {
   location: "Mersin, Türkiye",
   email: "me@hasanrihavi.dev",
   summary:
-    "Software architect with 12 years of experience designing and delivering cloud-native software and SaaS products. Co-founder of RevoplyAI.",
+    "Software architect with 13+ years of experience designing and delivering cloud-native software and SaaS products. Co-founder of RevoplyAI.",
   description:
     "Hasan Rihavi, software architect and senior .NET engineer: AWS, microservices, SaaS and Generative AI. Co-founder of RevoplyAI.",
   // Public copy of the CV (no phone number) in public/. Set to "" to hide the
@@ -26,7 +26,7 @@ export const socials = [
 ] as const;
 
 export const stats = [
-  { value: "12", label: "years building software" },
+  { value: "13+", label: "years building software" },
   { value: "7", label: "engineers led and mentored" },
   { value: "10+", label: "on-premise enterprise releases" },
   { value: "3", label: "languages: Arabic, English, Turkish" },
@@ -187,11 +187,6 @@ export const projects: Project[] = [
       "AI customer replies for WhatsApp, Instagram, Telegram and web chat, answering from each business's own knowledge with human handoff.",
     tags: [".NET", "LLMs", "RAG", "MCP"],
     images: [
-      { src: "images/projects/revoplyai/overview.webp", alt: "How RevoplyAI turns business knowledge into answers" },
-      { src: "images/projects/revoplyai/inbox.webp", alt: "Unified inbox for all channels" },
-      { src: "images/projects/revoplyai/chat.webp", alt: "Assistant answering a product question with a photo" },
-      { src: "images/projects/revoplyai/automations.webp", alt: "Automation flow builder" },
-      { src: "images/projects/revoplyai/channels.webp", alt: "Messaging channels page" },
       { src: "images/projects/revoplyai/app-website.webp", alt: "RevoplyAI website" },
       { src: "images/projects/revoplyai/app-dashboard.webp", alt: "Dashboard with key numbers and channels" },
       { src: "images/projects/revoplyai/app-advisor.webp", alt: "AI Advisor with suggested improvements" },
@@ -252,9 +247,6 @@ export const projects: Project[] = [
       { src: "images/projects/identity-saas/reference-view.webp", alt: "Scanned document compared with reference images" },
       { src: "images/projects/identity-saas/report.webp", alt: "Authentication report" },
       { src: "images/projects/identity-saas/report-checks.webp", alt: "Report with white, ultraviolet and infrared checks" },
-      { src: "images/projects/identity-saas/overview.svg", alt: "Illustration of the microservices architecture" },
-      { src: "images/projects/identity-saas/sso.svg", alt: "Illustration of single sign-on" },
-      { src: "images/projects/identity-saas/monitoring.svg", alt: "Illustration of service monitoring" },
     ],
     live: "https://www.gbg.com/en/verify-identity/document-authentication/",
   },
