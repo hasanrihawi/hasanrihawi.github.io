@@ -2,27 +2,51 @@
 import Layout from "@/layouts/Layout.astro";
 import Nav from "@/components/nav.astro";
 import Home from "@/components/home.astro";
-import Highlights from "@/components/highlights.astro";
-import About from "@/components/about.astro";
-import Expertise from "@/components/expertise.astro";
-import Experience from "@/components/experience.astro";
 import Projects from "@/components/projects.astro";
-import Certifications from "@/components/certifications.astro";
+import Experience from "@/components/experience.astro";
+import About from "@/components/about.astro";
 import Contact from "@/components/contact.astro";
 import Footer from "@/components/footer.astro";
 ---
 
 <Layout>
-  <Nav />
-  <main id="main">
+  <div class="opening" id="top">
+    <Nav />
     <Home />
-    <Highlights />
-    <About />
-    <Expertise />
-    <Experience />
+  </div>
+  <main id="main">
     <Projects />
-    <Certifications />
+    <Experience />
+    <Projects archive />
+    <About />
     <Contact />
   </main>
   <Footer />
 </Layout>
+<script>
+  if (
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    "IntersectionObserver" in window
+  ) {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        target.animate(
+          [
+            { opacity: 0.3, transform: "translateY(14px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 520, easing: "cubic-bezier(.2,.7,.3,1)" },
+        );
+      }
+    });
+    document
+      .querySelectorAll(
+        "main section:not(#home) > .rule, .description, section > .split > *, #experience details",
+      )
+      .forEach((el) => {
+        if (el.getBoundingClientRect().top > innerHeight) reveal.observe(el);
+      });
+  }
+</script>

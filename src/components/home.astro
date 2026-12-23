@@ -1,172 +1,100 @@
 ---
-import Icon from "./icon.astro";
 import SocialLinks from "./socialLinks.astro";
-import { asset, clients, profile } from "@/data/profile";
+import Icon from "./icon.astro";
+import { asset, profile } from "@/data/profile";
 ---
 
-<section id="home" class="relative isolate overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24" aria-labelledby="hero-title">
-  <!-- Soft background: one indigo glow and a faint grid. -->
-  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <div class="hero-glow absolute left-1/2 top-[-18rem] h-[40rem] w-[64rem] -translate-x-1/2 rounded-full"></div>
-    <div class="bg-grid absolute inset-0"></div>
+<section id="home" aria-label="Introduction">
+  <div class="portrait">
+    <svg viewBox="0 0 720 720" role="img" aria-label={profile.name}>
+      <defs>
+        <!-- Outline follows the original 720px portfolio headshot. -->
+        <clipPath id="hasan-outline">
+          <path
+            d="M33 720 Q46 677 78 626 L79 604 108 534 Q129 468 157 453 Q180 440 258 414 L301 398 315 363 317 357 Q306 352 289 322 Q275 303 274 263 L273 219 270 195 Q261 157 278 119 Q281 89 327 70 Q350 54 374 59 Q406 64 425 82 Q466 113 471 163 L477 199 Q485 202 484 235 Q479 274 459 277 L455 310 460 337 472 343 488 377 Q575 412 647 446 Q696 467 684 559 Q684 604 652 720Z"
+          ></path>
+        </clipPath>
+      </defs>
+      <g fill="none" stroke="var(--accent)" stroke-width=".85" opacity=".66">
+        <path
+          d="M468 202 Q530 83 634 83 H688 M608 85 V434 M597 224 H619 M677 42 V118 M514 128 l12 12 m-5 -20 12 12"
+        ></path>
+      </g>
+      <image
+        href={asset("images/hasan.webp")}
+        width="720"
+        height="720"
+        clip-path="url(#hasan-outline)"
+      />
+      <path d="M570 548H690 M678 479V560" stroke="var(--accent)" opacity=".65"
+      ></path>
+    </svg>
   </div>
-
-  <div class="container-site">
-    <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-7">
-        {
-          profile.availability && (
-            <p class="hero-in inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] text-muted shadow-card">
-              <span class="relative flex size-2">
-                <span class="status-ping absolute inline-flex size-full rounded-full bg-positive opacity-60" />
-                <span class="relative inline-flex size-2 rounded-full bg-positive" />
-              </span>
-              {profile.availability}
-              <span class="hidden sm:inline text-subtle">· {profile.timezone}</span>
-            </p>
-          )
-        }
-
-        <h1 id="hero-title" class="display hero-in mt-7 text-ink" style="--d: 60ms">
-          {profile.title[0]}<br />
-          <span class="text-gradient">{profile.title[1]}</span>
-        </h1>
-
-        <p class="lead hero-in mt-6 max-w-xl text-ink" style="--d: 120ms">
-          {profile.tagline}
-        </p>
-        <p class="hero-in mt-4 max-w-xl text-[15px] leading-relaxed text-muted" style="--d: 160ms">
-          Hi, I'm <span class="font-semibold text-ink">{profile.name}</span>. {profile.summary}
-        </p>
-
-        <div class="hero-in mt-9 flex flex-wrap items-center gap-3" style="--d: 200ms">
-          {
-            profile.cvFile && (
-              <a href={asset(profile.cvFile)} download class="btn btn-primary">
-                <Icon name="download" size={18} />
-                Download CV
-              </a>
-            )
-          }
-          <a href="#projects" class="btn btn-secondary">
-            Explore my work
-            <Icon name="arrow-right" size={18} class="nudge" />
-          </a>
-          <a href={`mailto:${profile.email}`} class="btn btn-ghost px-2">
-            <Icon name="mail" size={18} />
-            <span class="link-underline">{profile.email}</span>
-          </a>
-        </div>
-
-        <ul class="hero-in mt-10 flex flex-wrap items-center gap-2" style="--d: 240ms" aria-label="Core technologies">
-          {
-            profile.heroTech.map((tech) => (
-              <li class="chip font-mono text-[12px] tracking-wide">{tech}</li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Portrait -->
-      <div class="lg:col-span-5 hero-in" style="--d: 120ms">
-        <div class="relative mx-auto w-full max-w-[18rem] sm:max-w-[24rem] lg:ml-auto lg:mr-0">
-          <div class="portrait-frame card relative p-2.5 shadow-lift">
-            <div class="relative overflow-hidden rounded-[14px]">
-              <img
-                src={asset("images/hasan.webp")}
-                alt={`Portrait of ${profile.name}`}
-                width="720"
-                height="720"
-                fetchpriority="high"
-                class="aspect-[4/5] w-full object-cover object-[50%_20%]"
-              />
-              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
-              <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 text-white">
-                <div>
-                  <p class="text-base font-semibold leading-tight">{profile.name}</p>
-                  <p class="text-[13px] text-white/75">Co-Founder, RevoplyAI</p>
-                </div>
-                <p class="flex items-center gap-1.5 text-[12px] text-white/75">
-                  <Icon name="map-pin" size={14} />
-                  {profile.location}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Experience badge -->
-          <div class="card absolute -left-4 top-8 px-4 py-3 shadow-lift sm:-left-10">
-            <p class="text-2xl font-bold leading-none tracking-tight text-ink">13+</p>
-            <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-subtle">years</p>
-          </div>
-
-          <!-- Role badge -->
-          <div class="card absolute -right-3 bottom-24 hidden items-center gap-2.5 px-3.5 py-2.5 shadow-lift sm:flex sm:-right-8">
-            <span class="icon-box size-8 rounded-lg"><Icon name="layers" size={16} /></span>
-            <span class="text-[13px] font-semibold leading-tight text-ink">
-              Cloud architecture<br /><span class="font-normal text-muted">AWS · .NET · AI</span>
-            </span>
-          </div>
-        </div>
-        <SocialLinks withoutEmail class="mt-6 justify-center lg:justify-end" />
-      </div>
-    </div>
-
-    <!-- Enterprise clients named in the experience section. -->
-    <div class="mt-20 md:mt-24 border-t border-line pt-8" data-reveal>
-      <p class="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-        Enterprise software delivered for clients including
-      </p>
-      <ul class="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:gap-x-12">
-        {clients.map((client) => <li class="text-base md:text-lg font-semibold tracking-tight text-subtle">{client}</li>)}
-      </ul>
-    </div>
+  <p class="rule"><b>01 /</b> Hero</p>
+  <h1>
+    <span>Software</span>
+    <span>Architect</span>
+    <span><em>&amp;</em> AI Builder</span>
+  </h1>
+  <p class="intro">
+    13+ years in software, architecting scalable systems and building practical
+    AI products.
+  </p>
+  <div class="hero-actions">
+    <a class="action" href="#projects"
+      >See projects <span aria-hidden="true">→</span></a
+    >
+    {
+      profile.cvFile && (
+        <a class="action cv" href={asset(profile.cvFile)} download>
+          Download CV <Icon name="download" />
+        </a>
+      )
+    }
+    <SocialLinks only={["github", "linkedin"]} class="hero-socials" />
   </div>
+  <a class="scroll-cue" href="#projects" aria-label="Scroll to featured work">
+    <svg
+      width="24"
+      height="28"
+      viewBox="0 0 24 28"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <path d="M12 2v23m-8-8 8 8 8-8"></path>
+    </svg>
+  </a>
 </section>
 
 <style>
-  .hero-glow {
-    background: radial-gradient(closest-side, var(--bg-glow), transparent);
-  }
-
-  .portrait-frame::before {
-    content: "";
+  .scroll-cue {
     position: absolute;
-    inset: -1px;
-    border-radius: 17px;
-    padding: 1px;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 55%, transparent), transparent 45%);
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    bottom: clamp(4px, 1.5svh, 22px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--accent);
   }
-
-  @keyframes hero-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
+  .scroll-cue:is(:hover, :focus-visible) {
+    color: var(--text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-cue svg {
+      animation: scroll-hint 2s ease-in-out infinite;
     }
-    to {
-      opacity: 1;
-      transform: none;
+    @keyframes scroll-hint {
+      0%,
+      100% {
+        transform: translateY(-3px);
+      }
+      50% {
+        transform: translateY(3px);
+      }
     }
-  }
-  .hero-in {
-    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  @keyframes ping {
-    75%,
-    100% {
-      transform: scale(2.2);
-      opacity: 0;
-    }
-  }
-  .status-ping {
-    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 </style>

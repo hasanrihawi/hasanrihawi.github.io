@@ -1,189 +1,114 @@
 ---
-import Icon from "./icon.astro";
 import ProjectGallery from "./projectGallery.astro";
-import SectionHeading from "./sectionHeading.astro";
-import { openSource, projects, type Project } from "@/data/profile";
-
-const flagship = projects.filter((p) => p.size === "flagship");
-const large = projects.filter((p) => p.size === "large");
-const compact = projects.filter((p) => p.size === "compact");
-
-const links = (project: Project) =>
+import Stack from "./stack.astro";
+import { projects, openSource, type Project } from "@/data/profile";
+interface Props {
+  archive?: boolean;
+}
+const { archive = false } = Astro.props;
+const feature = projects.find((p) => p.size === "flagship")!;
+const links = (p: Project) =>
   [
-    project.live && { href: project.live, label: "Visit site" },
-    project.code && { href: project.code, label: "View code" },
-    project.linkedin && { href: project.linkedin, label: "LinkedIn page" },
-  ].filter(Boolean) as { href: string; label: string }[];
-
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+    { href: p.live, label: "Visit site" },
+    { href: p.code, label: "View code" },
+    { href: p.linkedin, label: "LinkedIn" },
+  ].filter((l) => l.href);
 ---
 
-<section id="projects" class="section divider-top" aria-labelledby="projects-title">
-  <div class="container-site">
-    <SectionHeading
-      id="projects-title"
-      eyebrow="Selected work"
-      title="Products I've architected and built."
-      intro="From my own AI product to enterprise SaaS used by banks and care providers. Click any screenshot to view it full screen."
-    />
-
-    <!-- Flagship -->
-    {
-      flagship.map((project) => (
-        <article class="flagship card overflow-hidden shadow-lift" data-reveal aria-labelledby="flagship-title">
-          <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
-            <div class="lg:col-span-7">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="chip chip-accent">
-                  <Icon name="sparkles" size={14} />
-                  Flagship AI product
-                </span>
-                <span class="font-mono text-[12px] text-subtle">{project.kind}</span>
-              </div>
-              <h3 id="flagship-title" class="mt-5 text-4xl md:text-5xl font-semibold tracking-[-0.035em] text-ink">{project.title}</h3>
-              <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{project.description}</p>
-              {project.role && (
-                <p class="mt-4 max-w-xl text-[14px] leading-relaxed text-muted">
-                  <span class="font-semibold text-ink">My role · </span>
-                  {project.role}
-                </p>
-              )}
-              <div class="mt-7 flex flex-wrap gap-2">
-                {links(project).map((link, i) => (
-                  <a class:list={["btn", i === 0 ? "btn-primary" : "btn-secondary"]} href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label === "Visit site" ? `Visit ${host(link.href)}` : link.label}
-                    <Icon name="arrow-up-right" size={16} class="nudge" />
+{
+  archive ? (
+    <section id="archive">
+      <h2 class="rule">
+        <b>04 /</b> More work
+      </h2>
+      <div class="split">
+        <h3>Project archive</h3>
+        <div>
+          {projects
+            .filter((p) => p !== feature)
+            .map((p) => (
+              <details>
+                <summary>{p.title}</summary>
+                <p>{p.description}</p>
+                {p.role && <p>{p.role}</p>}
+                <small>{p.tags.join(" · ")}</small>
+                <ProjectGallery title={p.title} images={p.images} />
+                {links(p).map((l) => (
+                  <a class="text-link" href={l.href}>
+                    {l.label} ↗
                   </a>
                 ))}
-              </div>
-            </div>
-            <div class="lg:col-span-5 lg:border-l lg:border-line lg:pl-10">
-              {project.highlights && (
-                <ul class="space-y-3">
-                  {project.highlights.map((item) => (
-                    <li class="flex gap-3 text-[15px] leading-snug text-ink">
-                      <Icon name="check" size={17} class="mt-[1px] shrink-0 text-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
-                {project.tags.map((tag) => <li class="chip font-mono text-[12px]">{tag}</li>)}
-              </ul>
-            </div>
-          </div>
-          <div class="px-3 pb-3 sm:px-5 sm:pb-5">
-            <ProjectGallery title={project.title} images={project.images} chrome={project.live ? host(project.live) : undefined} />
-          </div>
-        </article>
-      ))
-    }
-
-    <!-- Large projects: two per row -->
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      {
-        large.map((project, i) => (
-          <article class="card card-hover flex min-w-0 flex-col p-3" data-reveal style={`--delay: ${(i % 2) * 80}ms`}>
-            <ProjectGallery title={project.title} images={project.images} />
-            <div class="flex flex-1 flex-col px-3 pb-3 pt-3">
-              <p class="font-mono text-[12px] text-subtle">{project.kind}</p>
-              <h3 class="mt-2 text-xl md:text-2xl font-semibold tracking-[-0.02em] text-ink">{project.title}</h3>
-              <p class="mt-2.5 text-[15px] leading-relaxed text-muted">{project.description}</p>
-              {project.role && (
-                <p class="mt-3 text-[14px] leading-relaxed text-muted">
-                  <span class="font-semibold text-ink">My role · </span>
-                  {project.role}
-                </p>
-              )}
-              <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
-                {project.tags.map((tag) => <li class="chip font-mono text-[12px]">{tag}</li>)}
-              </ul>
-              {links(project).length > 0 && (
-                <div class="mt-auto flex flex-wrap gap-2 pt-5">
-                  {links(project).map((link) => (
-                    <a class="btn btn-secondary btn-sm" href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                      <Icon name="arrow-up-right" size={14} class="nudge" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <!-- Compact projects: three per row -->
-    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        compact.map((project, i) => (
-          <article class="card card-hover flex min-w-0 flex-col p-2.5" data-reveal style={`--delay: ${(i % 3) * 70}ms`}>
-            <ProjectGallery title={project.title} images={project.images} />
-            <div class="flex flex-1 flex-col px-2.5 pb-2.5 pt-2">
-              <p class="font-mono text-[11px] text-subtle">{project.kind}</p>
-              <h3 class="mt-1.5 text-lg font-semibold tracking-[-0.015em] text-ink">{project.title}</h3>
-              <p class="mt-2 text-[14px] leading-relaxed text-muted">{project.description}</p>
-              {project.role && (
-                <p class="mt-2.5 text-[13px] leading-relaxed text-muted">
-                  <span class="font-semibold text-ink">My role · </span>
-                  {project.role}
-                </p>
-              )}
-              <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-                {project.tags.map((tag) => <li class="chip font-mono text-[11px]">{tag}</li>)}
-              </ul>
-              {links(project).length > 0 && (
-                <div class="mt-auto flex flex-wrap gap-2 pt-4">
-                  {links(project).map((link) => (
-                    <a class="btn btn-secondary btn-sm" href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                      <Icon name="arrow-up-right" size={14} class="nudge" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
-          </article>
-        ))
-      }
-    </div>
-
-    <!-- Open source -->
-    <div class="mt-16 flex flex-col gap-5 md:flex-row md:items-start md:gap-10" data-reveal>
-      <div class="md:w-56 shrink-0">
-        <h3 class="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">More on GitHub</h3>
-        <p class="mt-2 text-[14px] text-muted">Open-source code and experiments.</p>
+              </details>
+            ))}
+          {openSource.map((repo) => (
+            <a class="repo" href={repo.href}>
+              {repo.name} ↗<small>{repo.text}</small>
+            </a>
+          ))}
+        </div>
       </div>
-      <ul class="grid flex-1 gap-3 sm:grid-cols-2">
-        {
-          openSource.map((repo) => (
-            <li>
-              <a
-                href={repo.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="card card-hover group flex h-full items-start justify-between gap-4 p-5"
-              >
-                <span>
-                  <span class="block font-semibold text-ink">{repo.name}</span>
-                  <span class="mt-1 block text-[14px] text-muted">{repo.text}</span>
-                </span>
-                <Icon name="arrow-up-right" size={18} class="shrink-0 text-subtle transition-colors group-hover:text-accent" />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
-<style>
-  .flagship {
-    background:
-      radial-gradient(60rem 30rem at 100% 0%, var(--accent-soft), transparent 60%),
-      var(--surface);
+    </section>
+  ) : (
+    <section id="projects">
+      <h2 class="rule">
+        <b>02 /</b> Featured work
+      </h2>
+      <article class="feature">
+        <div class="description">
+          <h3>{feature.title}</h3>
+          <p>AI customer support across messaging channels.</p>
+          <p>
+            I co-founded RevoplyAI to bring WhatsApp, Instagram, Telegram and
+            web chat into one inbox, with AI replies and human handoff.
+          </p>
+          <a class="text-link" href="#case-study">
+            View case study <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <Stack />
+      </article>
+      <details id="case-study">
+        <summary>Inside RevoplyAI</summary>
+        <div class="split">
+          <div>
+            <>
+              <h3>From question to handoff</h3>
+              <p>Co-founder & software architect</p>
+            </>
+            <a class="text-link" href={feature.live}>
+              Visit RevoplyAI ↗
+            </a>
+          </div>
+          <div>
+            <p>
+              I designed a separate knowledge base for each business. When a
+              customer asks a question in Arabic or English, the assistant
+              retrieves the relevant product details and policies before it
+              answers.
+            </p>
+            <p>
+              Some requests need a person. In a quote workflow, the assistant
+              collects the customer’s requirements and email address, then hands
+              the conversation to the team in the same inbox.
+            </p>
+            <small>{feature.tags.join(" · ")}</small>
+            <ProjectGallery title={feature.title} images={feature.images} />
+          </div>
+        </div>
+      </details>
+    </section>
+  )
+}
+<script>
+  function openSection() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section instanceof HTMLDetailsElement) section.open = true;
   }
-</style>
+  openSection();
+  window.addEventListener("hashchange", openSection);
+  document
+    .querySelector('a[href="#case-study"]')
+    ?.addEventListener("click", () => {
+      document.querySelector<HTMLDetailsElement>("#case-study")!.open = true;
+    });
+</script>

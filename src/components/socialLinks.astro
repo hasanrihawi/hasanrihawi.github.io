@@ -4,10 +4,13 @@ import { socials } from "@/data/profile";
 interface Props {
   /** Leave out the email link, for places that already show the address. */
   withoutEmail?: boolean;
+  only?: (typeof socials)[number]["id"][];
   class?: string;
 }
-const { withoutEmail = false, class: className = "" } = Astro.props;
-const links = withoutEmail ? socials.filter((s) => s.id !== "email") : socials;
+const { only, withoutEmail = false, class: className = "" } = Astro.props;
+const links = socials.filter(({ id }) =>
+  (!withoutEmail || id !== "email") && (!only || only.includes(id))
+);
 
 const icons: Record<(typeof socials)[number]["id"], string> = {
   github:

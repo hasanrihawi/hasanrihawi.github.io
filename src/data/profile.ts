@@ -257,8 +257,8 @@ export const projects: Project[] = [
     ],
     tags: [".NET", "LLMs", "RAG", "MCP", "AI Agents"],
     images: [
-      { src: "images/projects/revoplyai/app-dashboard.webp", alt: "Dashboard with key numbers and channels" },
       { src: "images/projects/revoplyai/app-website.webp", alt: "RevoplyAI website" },
+      { src: "images/projects/revoplyai/app-dashboard.webp", alt: "Dashboard with key numbers and channels" },
       { src: "images/projects/revoplyai/app-advisor.webp", alt: "AI Advisor with suggested improvements" },
       { src: "images/projects/revoplyai/app-inbox.webp", alt: "Inbox with the assistant replying (customer details redacted)" },
       { src: "images/projects/revoplyai/app-knowledge-base.webp", alt: "Knowledge base editor" },

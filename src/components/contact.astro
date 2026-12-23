@@ -6,112 +6,156 @@ import { asset, profile, socials } from "@/data/profile";
 // the visitor's email app with the message filled in.
 const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
 const field =
-  "w-full rounded-[10px] border border-line bg-page px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-[color:var(--accent-soft)]";
+  "w-full  border border-line bg-page px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-[color:var(--accent-soft)]";
 const linkedin = socials.find((s) => s.id === "linkedin");
 const github = socials.find((s) => s.id === "github");
 const row = "flex items-center gap-4 py-4";
 ---
 
-<section id="contact" class="section divider-top" aria-labelledby="contact-title">
-  <div class="container-site">
-    <div class="contact-panel card relative overflow-hidden p-6 sm:p-10 lg:p-14" data-reveal>
-      <div class="pointer-events-none absolute inset-0 bg-grid opacity-70" aria-hidden="true"></div>
-      <div class="relative grid gap-12 lg:grid-cols-12 lg:gap-14">
-        <div class="lg:col-span-6">
-          <p class="eyebrow mb-4">Contact</p>
-          <h2 id="contact-title" class="h2 text-ink">
-            Let's build something <span class="text-gradient">meaningful.</span>
-          </h2>
-          <p class="lead mt-5 max-w-md">
-            Have a role, a project or a question in mind? Feel free to reach out.
-          </p>
-
-          <ul class="mt-8 divide-y divide-line border-y border-line">
-            <li class={row}>
-              <span class="icon-box"><Icon name="mail" /></span>
-              <div class="min-w-0 flex-1">
-                <p class="text-[12px] uppercase tracking-[0.12em] text-subtle">Email</p>
-                <a href={`mailto:${profile.email}`} class="link-underline break-all font-semibold text-ink">{profile.email}</a>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-copy={profile.email} aria-label="Copy email address">
-                <Icon name="copy" size={14} />
-                <span data-copy-label>Copy</span>
-              </button>
-            </li>
-            <li class={row}>
-              <span class="icon-box"><Icon name="map-pin" /></span>
-              <div>
-                <p class="text-[12px] uppercase tracking-[0.12em] text-subtle">Location</p>
-                <p class="font-semibold text-ink">{profile.location} <span class="font-normal text-muted">· {profile.timezone} · Remote</span></p>
-              </div>
-            </li>
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-2">
-            {linkedin && (
-              <a href={linkedin.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                LinkedIn <Icon name="arrow-up-right" size={14} class="nudge" />
-              </a>
-            )}
-            {github && (
-              <a href={github.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                GitHub <Icon name="arrow-up-right" size={14} class="nudge" />
-              </a>
-            )}
-            {profile.cvFile && (
-              <a href={asset(profile.cvFile)} download class="btn btn-secondary btn-sm">
-                <Icon name="download" size={14} /> CV (PDF)
-              </a>
-            )}
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="card bg-surface p-5 sm:p-7 shadow-lift">
-            <form
-              id="contact-form"
-              action={formId ? `https://formspree.io/f/${formId}` : `mailto:${profile.email}`}
-              method="POST"
-              data-mode={formId ? "formspree" : "mailto"}
-              class="flex flex-col gap-4"
+<section
+  id="contact"
+  class="section divider-top"
+  aria-labelledby="contact-title"
+>
+  <h2 id="contact-title" class="rule"><b>06 /</b> Contact</h2>
+  <div class="split">
+    <div>
+      <h3>Get in touch.</h3>
+      <ul class="mt-8 divide-y divide-line border-y border-line">
+        <li class={row}>
+          <span class="icon-box"><Icon name="mail" /></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12px] uppercase tracking-[0.12em] text-subtle">
+              Email
+            </p>
+            <a
+              href={`mailto:${profile.email}`}
+              class="link-underline break-all font-semibold text-ink"
+              >{profile.email}</a
             >
-              <div class="grid gap-4 sm:grid-cols-2">
-                <label class="flex flex-col gap-1.5">
-                  <span class="text-[13px] font-medium text-muted">Name</span>
-                  <input type="text" name="from_name" placeholder="Your name" autocomplete="name" required class={field} />
-                </label>
-                <label class="flex flex-col gap-1.5">
-                  <span class="text-[13px] font-medium text-muted">Email</span>
-                  <input type="email" name="reply_to" placeholder="you@company.com" autocomplete="email" required class={field} />
-                </label>
-              </div>
-              <label class="flex flex-col gap-1.5">
-                <span class="text-[13px] font-medium text-muted">Message</span>
-                <textarea name="message" placeholder="Tell me about the role or project" rows="6" required class={`${field} resize-none`}></textarea>
-              </label>
-              <button type="submit" class="btn btn-primary mt-1 w-full">
-                {formId ? "Send message" : "Write email"}
-                <Icon name="arrow-right" size={18} class="nudge" />
-              </button>
-            </form>
-            <p id="form-message" role="status" class="hidden py-10 text-center text-lg text-ink">
-              ✅ Thank you for your message!
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-copy={profile.email}
+            aria-label="Copy email address"
+          >
+            <Icon name="copy" size={14} />
+            <span data-copy-label>Copy</span>
+          </button>
+        </li>
+        <li class={row}>
+          <span class="icon-box"><Icon name="map-pin" /></span>
+          <div>
+            <p class="text-[12px] uppercase tracking-[0.12em] text-subtle">
+              Location
+            </p>
+            <p class="font-semibold text-ink">
+              {profile.location}
+              <span class="font-normal text-muted"
+                >· {profile.timezone} · Remote</span>
             </p>
           </div>
-        </div>
+        </li>
+      </ul>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        {
+          linkedin && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              LinkedIn <Icon name="arrow-up-right" size={14} class="nudge" />
+            </a>
+          )
+        }
+        {
+          github && (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-sm"
+            >
+              GitHub <Icon name="arrow-up-right" size={14} class="nudge" />
+            </a>
+          )
+        }
+        {
+          profile.cvFile && (
+            <a
+              href={asset(profile.cvFile)}
+              download
+              class="btn btn-secondary btn-sm"
+            >
+              <Icon name="download" size={14} /> CV (PDF)
+            </a>
+          )
+        }
       </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <form
+        id="contact-form"
+        action={formId
+          ? `https://formspree.io/f/${formId}`
+          : `mailto:${profile.email}`}
+        method="POST"
+        data-mode={formId ? "formspree" : "mailto"}
+        class="flex flex-col gap-4"
+      >
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[13px] font-medium text-muted">Name</span>
+            <input
+              type="text"
+              name="from_name"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+              class={field}
+            />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="text-[13px] font-medium text-muted">Email</span>
+            <input
+              type="email"
+              name="reply_to"
+              placeholder="you@company.com"
+              autocomplete="email"
+              required
+              class={field}
+            />
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="text-[13px] font-medium text-muted">Message</span>
+          <textarea
+            name="message"
+            placeholder="Tell me about the role or project"
+            rows="6"
+            required
+            class={`${field} resize-none`}></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary mt-1 w-full">
+          {formId ? "Send message" : "Write email"}
+          <Icon name="arrow-right" size={18} class="nudge" />
+        </button>
+      </form>
+      <p
+        id="form-message"
+        role="status"
+        class="hidden py-10 text-center text-lg text-ink"
+      >
+        ✅ Thank you for your message!
+      </p>
     </div>
   </div>
 </section>
-
-<style>
-  .contact-panel {
-    background:
-      radial-gradient(50rem 26rem at 0% 0%, var(--accent-soft), transparent 60%),
-      var(--surface);
-  }
-</style>
-
 <script>
   const form = document.getElementById("contact-form") as HTMLFormElement;
   const done = document.getElementById("form-message")!;
@@ -121,8 +165,12 @@ const row = "flex items-center gap-4 py-4";
     const data = new FormData(form);
 
     if (form.dataset.mode === "mailto") {
-      const subject = encodeURIComponent(`Portfolio message from ${data.get("from_name")}`);
-      const body = encodeURIComponent(`${data.get("message")}\n\nReply to: ${data.get("reply_to")}`);
+      const subject = encodeURIComponent(
+        `Portfolio message from ${data.get("from_name")}`,
+      );
+      const body = encodeURIComponent(
+        `${data.get("message")}\n\nReply to: ${data.get("reply_to")}`,
+      );
       window.location.href = `${form.getAttribute("action")}?subject=${subject}&body=${body}`;
       return;
     }
@@ -133,7 +181,8 @@ const row = "flex items-center gap-4 py-4";
         body: data,
         headers: { Accept: "application/json" },
       });
-      if (!response.ok) throw new Error(`Form request failed: ${response.status}`);
+      if (!response.ok)
+        throw new Error(`Form request failed: ${response.status}`);
       form.reset();
       form.style.display = "none";
       done.classList.remove("hidden");
@@ -144,17 +193,19 @@ const row = "flex items-center gap-4 py-4";
   });
 
   // Copy the email address.
-  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
-    const label = button.querySelector<HTMLElement>("[data-copy-label]")!;
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy!);
-        label.textContent = "Copied";
-      } catch {
-        window.location.href = `mailto:${button.dataset.copy}`;
-        return;
-      }
-      setTimeout(() => (label.textContent = "Copy"), 2000);
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-copy]")
+    .forEach((button) => {
+      const label = button.querySelector<HTMLElement>("[data-copy-label]")!;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!);
+          label.textContent = "Copied";
+        } catch {
+          window.location.href = `mailto:${button.dataset.copy}`;
+          return;
+        }
+        setTimeout(() => (label.textContent = "Copy"), 2000);
+      });
     });
-  });
 </script>

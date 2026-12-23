@@ -1,0 +1,509 @@
+---
+// Brand artwork from Simple Icons 13.21.0 (https://simpleicons.org).
+import WhatsApp from "../assets/channels/whatsapp.svg";
+import Instagram from "../assets/channels/instagram.svg";
+import Telegram from "../assets/channels/telegram.svg";
+const channels = [
+  { name: "Web chat", Icon: null, color: "#d6ff26" },
+  { name: "Telegram", Icon: Telegram, color: "#36b6f5" },
+  { name: "WhatsApp", Icon: WhatsApp, color: "#25d366" },
+  { name: "Instagram", Icon: Instagram, color: "#ff5794" },
+];
+const layers = [
+  { y: 26, title: "CHANNELS", lines: ["Chat / Social", "Messaging"] },
+  {
+    y: 147,
+    title: "AI ENGINE",
+    lines: ["Retrieve /", "Respond /", "Hand off"],
+  },
+  { y: 265, title: "INBOX", lines: ["Conversations /", "Team replies"] },
+];
+const steps = [
+  "Incoming message",
+  "AI engine",
+  "Owner's inbox",
+  "Owner replies",
+  "Delivered",
+];
+---
+
+<figure class="workflow">
+  <svg
+    class="stack"
+    viewBox="0 0 720 445"
+    role="img"
+    aria-label="A message goes from WhatsApp, Instagram, Telegram or web chat through the AI engine to the owner's inbox. The reply returns to the same customer and channel."
+  >
+    <defs>
+      <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"
+        ><path
+          d="M0 21V0H21"
+          fill="none"
+          stroke="#858591"
+          stroke-opacity=".19"
+          stroke-width=".7"></path></pattern
+      >
+      <pattern id="trace" width="4" height="4" patternUnits="userSpaceOnUse"
+        ><path
+          d="M0 4L4 0"
+          stroke="#868681"
+          stroke-opacity=".15"
+          stroke-width=".65"></path></pattern
+      >
+      <g id="board" stroke-linejoin="round">
+        <path d="M-148 78v12l249 81 147-78V80" stroke="#d6ff28" fill="#101012"
+        ></path>
+        <g transform="matrix(1 .324 -.82 .435 0 0)" stroke-width="1.35">
+          <rect width="248" height="180" rx="5" fill="#19191c"></rect>
+          <rect width="248" height="180" rx="5" fill="url(#trace)" stroke="none"
+          ></rect>
+          {
+            [11, 237].map((x) =>
+              [11, 169].map((y) => (
+                <circle cx={x} cy={y} r="4" fill="#08080b" />
+              )),
+            )
+          }
+        </g>
+      </g>
+    </defs>
+    <rect width="720" height="445" fill="url(#grid)"></rect>
+    <g fill="none" stroke="#eeeae3" stroke-width=".9">
+      <path
+        stroke-dasharray="4 3"
+        d="M153 105v239M494 108v240M279 38v237M378 175v240"></path>
+      {
+        [...layers].reverse().map((layer, i) => (
+          <g data-board={2 - i} transform={`translate(280 ${layer.y})`}>
+            <use href="#board" />
+            <path class="rim" d="M0 0 248 80 100 159 -148 78Z" />
+            {i === 2 &&
+              channels.map(({ name, Icon, color }, n) => {
+                const x = -40 + 60 * n;
+                const y = 49 + 19.5 * n;
+                return (
+                  <g
+                    class="social"
+                    data-channel={name}
+                    data-x={280 + x}
+                    data-y={26 + y + 36}
+                    transform={`translate(${x} ${y})`}
+                    style={`--brand:${color}`}
+                    stroke="none"
+                  >
+                    <circle
+                      class="socket"
+                      r="26"
+                      fill="#0e0e11"
+                      stroke="#747477"
+                    />
+                    <g class="mark" fill="currentColor">
+                      {Icon ? (
+                        <Icon x="-18" y="-18" width="36" height="36" />
+                      ) : (
+                        <g
+                          stroke="currentColor"
+                          stroke-width="2.6"
+                          fill="none"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M-15 16l3-7a16 15 0 1 1 7 5Z" />
+                          {[-7, 0, 7].map((cx) => (
+                            <circle
+                              cx={cx}
+                              cy="0"
+                              r="2"
+                              fill="currentColor"
+                              stroke="none"
+                            />
+                          ))}
+                        </g>
+                      )}
+                    </g>
+                  </g>
+                );
+              })}
+            <g
+              transform="matrix(1 .324 -.82 .435 0 0)"
+              stroke-width="1.55"
+              stroke-linejoin="round"
+            >
+              {i === 2 && (
+                <>
+                  {[20, 83, 146, 209].map((x) => (
+                    <path d={`M${x} 178v-13h9v-7h14v10h9v10`} />
+                  ))}
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  {[0, 180].map((r) => (
+                    <g transform={`rotate(${r} 124 90)`}>
+                      {[0, 1, 2, 3].map((n) => (
+                        <path
+                          stroke="#d5ff27"
+                          d={`M98 ${69 + n * 11}H65l-18 -18H22`}
+                          transform={`translate(0 ${n * 3})`}
+                        />
+                      ))}
+                      <path d="M5 135H28L44 115H70M18 4v13h19v12h53l17 18v18M58 175v-33h31v-14M147 153v-26l15-12h22" />
+                      {[12, 52, 165, 201].map((x) => (
+                        <rect x={x} y="33" width="29" height="14" rx="2" />
+                      ))}
+                      {Array.from({ length: 9 }, (_, n) => (
+                        <path
+                          stroke="#daff28"
+                          d={`M${96 + n * 7} 121v17M89 ${60 + n * 7}H78`}
+                        />
+                      ))}
+                    </g>
+                  ))}
+                  <rect
+                    x="87"
+                    y="47"
+                    width="76"
+                    height="83"
+                    fill="#111"
+                    stroke="#dbff26"
+                    rx="4"
+                  />
+                  <rect
+                    class="processor"
+                    x="87"
+                    y="36"
+                    width="76"
+                    height="83"
+                    fill="#212122"
+                    rx="4"
+                  />
+                  <rect x="93" y="42" width="64" height="71" stroke="#daff28" />
+                  <text
+                    x="125"
+                    y="93"
+                    text-anchor="middle"
+                    fill="#deff48"
+                    stroke="none"
+                    font-size="43"
+                    font-weight="700"
+                  >
+                    AI
+                  </text>
+                </>
+              )}
+              {i === 0 && (
+                <>
+                  <rect
+                    x="23"
+                    y="24"
+                    width="202"
+                    height="132"
+                    rx="8"
+                    fill="#121216"
+                  />
+                  <path d="M148 24v132M157 49h58M157 60h47M157 71h51M157 120h54M157 131h37" />
+                  {[45, 69, 93, 117, 141].map((y, n) => (
+                    <g>
+                      <circle
+                        class:list={{ thread: n === 2 }}
+                        cx="39"
+                        cy={y}
+                        r="6"
+                        fill="#ddd"
+                      />
+                      <path
+                        stroke={n === 2 ? "#dbff28" : "#ddd"}
+                        d={`M52 ${y - 3}h${[44, 76, 86, 60, 34][n]}m0 7H52`}
+                      />
+                    </g>
+                  ))}
+                </>
+              )}
+            </g>
+          </g>
+        ))
+      }
+      {
+        layers.map((layer) => (
+          <g
+            data-key={layers.indexOf(layer)}
+            transform={`translate(524 ${layer.y + 80})`}
+          >
+            <>
+              <circle r="3" fill="#d7ff24" stroke="none" />
+              <path d="M0 0l28-36h42" stroke="#d7ff24" />
+            </>
+            <g font-family="Consolas,monospace" fill="#fffdf5" stroke="none">
+              <text x="78" y="-32" font-size="15" font-weight="bold">
+                {layer.title}
+              </text>
+              {layer.lines.map((line, i) => (
+                <text x="78" y={-11 + i * 15} font-size="12">
+                  {line}
+                </text>
+              ))}
+            </g>
+          </g>
+        ))
+      }
+      <path
+        d="M60 78v123m0 36v113M50 88h20M50 340h20M56 96l4-8 4 8M56 332l4 8 4-8M500 430h201M516 422v16M692 422v16"
+      ></path>
+      <g fill="#edeae3" stroke="none" font-family="monospace" font-size="10"
+        ><text x="44" y="216">STACK</text><text x="48" y="230">v1.0</text><text
+          x="540"
+          y="421">X 480　 Y 320　 Z 180</text
+        ></g
+      >
+    </g>
+    <g class="journey" aria-hidden="true">
+      <g class="packet"
+        ><g class="glyph">
+          <circle r="23" fill="currentColor" opacity=".15"></circle>
+          <circle r="16" fill="currentColor" stroke="#101012" stroke-width="2"
+          ></circle>
+          <g
+            fill="none"
+            stroke="#101012"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <g class="incoming"
+              ><rect x="-8" y="-6" width="16" height="12" rx="2"></rect><path
+                d="M-7 -5 0 1 7 -5"></path></g
+            >
+            <path class="outgoing" d="M-8 0 8 -7 3 8 0 2 -8 0M0 2 8 -7"></path>
+            <path class="check" d="M-7 0 -2 5 7 -5"></path></g
+          >
+        </g>
+      </g>
+    </g>
+  </svg>
+  <figcaption hidden>
+    <div class="readout">
+      <div><strong></strong><p></p></div>
+      <button class="play" type="button" aria-label="Play message flow">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path class="start" d="M5 2 18 10 5 18Z"></path>
+          <path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="steps" role="group" aria-label="Explore message flow">
+      {
+        steps.map((label, i) => (
+          <button
+            type="button"
+            aria-label={`Step ${i + 1}: ${label}`}
+            title={label}
+          />
+        ))
+      }
+    </div>
+  </figcaption>
+</figure>
+<script>
+  import { setupFlow } from "./messageFlow";
+  document.querySelectorAll<HTMLElement>(".workflow").forEach(setupFlow);
+</script>
+
+<style>
+  .workflow {
+    min-width: 0;
+  }
+  .rim,
+  .journey {
+    opacity: 0;
+  }
+  [data-stage] .journey {
+    opacity: 1;
+    color: var(--accent);
+  }
+  [data-layer="0"] [data-board="0"],
+  [data-layer="1"] [data-board="1"],
+  [data-layer="2"] [data-board="2"] {
+    translate: 0 -7px;
+  }
+  [data-layer="0"] [data-board="0"] .rim,
+  [data-layer="1"] [data-board="1"] .rim,
+  [data-layer="2"] [data-board="2"] .rim {
+    opacity: 1;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+  }
+  [data-layer="0"] [data-key="0"] text,
+  [data-layer="1"] [data-key="1"] text,
+  [data-layer="2"] [data-key="2"] text {
+    fill: var(--accent);
+  }
+  .social {
+    color: #efefec;
+  }
+  [data-layer="0"] .social.active {
+    color: var(--brand);
+  }
+  [data-layer="0"] .social.active .socket {
+    stroke: var(--brand);
+    stroke-width: 2;
+    filter: drop-shadow(0 0 6px var(--brand));
+  }
+  [data-layer="0"] .social.active .mark {
+    filter: drop-shadow(
+      0 0 4px color-mix(in srgb, var(--brand) 58%, transparent)
+    );
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .social,
+    .socket,
+    .mark {
+      transition:
+        color 0.25s,
+        stroke 0.25s,
+        filter 0.25s;
+    }
+    [data-layer="0"] .social.active .mark {
+      animation: light-up 0.55s ease-out;
+    }
+    @keyframes light-up {
+      0% {
+        scale: 0.94;
+      }
+      45% {
+        scale: 1.12;
+      }
+      100% {
+        scale: 1;
+      }
+    }
+  }
+
+  [data-layer="1"] .processor,
+  [data-layer="2"] .thread {
+    fill: #55691a;
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+  [data-stage="3"] .journey,
+  [data-stage="4"] .journey {
+    color: #fffdf5;
+  }
+  .packet .outgoing,
+  .packet .check,
+  [data-stage="3"] .incoming,
+  [data-stage="4"] .incoming,
+  .play path {
+    display: none;
+  }
+  [data-stage="3"] .outgoing,
+  [data-stage="4"] .check,
+  [data-mode="playing"] .pause,
+  [data-mode="paused"] .start {
+    display: block;
+  }
+  figcaption {
+    margin: 0 4% 0 9%;
+    padding-top: 10px;
+  }
+  .readout,
+  .steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .readout strong {
+    color: var(--accent);
+    font:
+      600 13px/1.3 Consolas,
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .readout p {
+    font-size: clamp(14px, 1.2cqw, 17px);
+    line-height: 1.4;
+    min-height: 2.8em;
+    margin-top: 4px;
+  }
+  .play {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .play:hover {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  .steps {
+    gap: 6px;
+  }
+  .steps button {
+    height: 36px;
+    flex: 1;
+    position: relative;
+  }
+  .steps button:before,
+  .steps button:after {
+    content: "";
+    position: absolute;
+    inset: 16px 0 auto;
+    height: 3px;
+    background: var(--line);
+  }
+  .steps button:after {
+    background: var(--accent);
+  }
+  .steps [aria-current="true"]:after {
+    width: max(8%, var(--fill));
+  }
+  .steps [aria-current="true"] ~ button:after {
+    width: 0;
+  }
+  .steps button:hover:before {
+    background: var(--text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-board],
+    .rim,
+    .processor,
+    .thread,
+    [data-key] text {
+      transition:
+        translate 0.5s ease,
+        opacity 0.4s,
+        fill 0.35s,
+        stroke 0.35s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-board] {
+      translate: none !important;
+    }
+    .steps [aria-current="true"]:after {
+      width: 100%;
+    }
+  }
+  @media (max-width: 680px) {
+    figcaption {
+      margin: 0;
+    }
+    .glyph {
+      scale: 1.25;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .readout p {
+      min-height: 4.2em;
+    }
+  }
+</style>
