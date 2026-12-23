@@ -402,7 +402,7 @@ small {
     gap: 4%;
   }
 }
-@media (max-width: 680px) {
+@media (max-width: 780px) {
   .mast {
     flex-wrap: wrap;
     height: auto;
@@ -415,11 +415,20 @@ small {
     padding: 0;
     gap: .5rem;
     flex-wrap: wrap;
-    font-size: clamp(11px, 3.3vw, 13px);
+    font-size: 13px;
   }
   .mast:after {
     right: -6px;
   }
+}
+@media (max-width: 480px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    row-gap: .75rem;
+  }
+}
+@media (max-width: 680px) {
   #home {
     padding: 18px 0 28px;
   }
