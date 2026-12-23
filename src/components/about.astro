@@ -1,7 +1,6 @@
 ---
 import {
   about,
-  certifications,
   education,
   skillGroups,
   profile,
@@ -10,7 +9,7 @@ import {
 ---
 
 <section id="about">
-  <h2 class="rule"><b>05 /</b> About</h2>
+  <h2 class="rule"><b>06 /</b> About</h2>
   <div class="split">
     <div>
       <h3>Hasan Rihavi</h3><p>{profile.location} · {profile.timezone}</p>
@@ -35,104 +34,10 @@ import {
           ))
         }
       </details>
-      <details id="certifications" open>
-        <summary>Education & credentials</summary>
-        <div class="gallery">
-          {
-            certifications.map((cert) => cert.href && cert.preview && (
-              <a href={cert.href} target="_blank" rel="noopener noreferrer">
-                <span class="preview">
-                  <img src={asset(cert.preview)} loading="lazy" alt="" />
-                </span>
-                <strong>{cert.name}<span aria-hidden="true">↗</span></strong>
-                <small>{cert.issuer}<br />{cert.detail}</small>
-              </a>
-            ))
-          }
-        </div>
-        <details class="security">
-          <summary>Application Security &amp; Secure Coding</summary>
-          <p>
-            In two practical assessments, I identified and fixed exposed
-            secrets, weak credential protection, cross-site request forgery
-            (CSRF), missing function-level access controls and insecure direct
-            object references (IDOR).
-          </p>
-        </details>
-        <h4>In preparation</h4>
-        {certifications.map((cert) => cert.status === "progress" && <small>{cert.name}</small>)}
-        <h4>Education</h4>
+      <details>
+        <summary>Education</summary>
         <small>{education.degree}<br />{education.school} · {education.period}</small>
       </details>
     </div>
   </div>
 </section>
-
-<style>
-  #certifications {
-    container-type: inline-size;
-  }
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    margin: 1rem 0 2rem;
-  }
-  @container (min-width: 42rem) {
-    .gallery {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  .preview {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 3;
-    background: #19191d;
-    border: 1px solid var(--line);
-    margin-bottom: .75rem;
-    position: relative;
-  }
-  .preview img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .preview img[src$="/ef-set.webp"] {
-    object-fit: cover;
-    object-position: top center;
-  }
-  .gallery strong {
-    display: flex;
-    justify-content: space-between;
-    gap: .25rem;
-    font-size: .9rem;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-  .gallery strong span, .gallery a:is(:hover, :focus-visible) strong {
-    color: var(--accent);
-  }
-  .gallery a:is(:hover, :focus-visible) .preview {
-    border-color: var(--accent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .preview {
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .gallery a:is(:hover, :focus-visible) .preview {
-      transform: translateY(-4px);
-    }
-  }
-  .gallery small {
-    font-size: .78rem;
-  }
-  h4 {
-    margin-top: 1.5rem;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .security {
-    border-top: 1px solid var(--line);
-  }
-</style>

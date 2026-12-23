@@ -96,7 +96,7 @@ nav,
   transform: skew(-15deg);
 }
 nav {
-  gap: 3.7cqw;
+  gap: clamp(12px, 4.6vw - 22px, 3.7cqw);
   font-weight: 500;
   font-size: clamp(14px, 1.24cqw, 18px);
   padding-right: 2.3cqw;
@@ -413,7 +413,9 @@ small {
     justify-content: space-between;
     width: 100%;
     padding: 0;
-    font-size: 13px;
+    gap: .5rem;
+    flex-wrap: wrap;
+    font-size: clamp(11px, 3.3vw, 13px);
   }
   .mast:after {
     right: -6px;
