@@ -225,6 +225,9 @@ export const experience = [
 ];
 
 export interface Project {
+  id?: string;
+  portrait?: boolean;
+  referral?: string;
   title: string;
   kind: string;
   group: "featured" | "main" | "side";
@@ -270,6 +273,24 @@ export const projects: Project[] = [
       { src: "images/projects/revoplyai/app-training.webp", alt: "Training videos" },
     ],
     live: "https://revoplyai.com",
+  },
+  {
+    id: "tbc-pfm",
+    title: "TBC PFM",
+    kind: "TBC · Mobile banking",
+    group: "main",
+    portrait: true,
+    description: "TBC’s mobile banking app lets customers compare weekly spending, see where their income comes from and track their net worth across assets and liabilities.",
+    referral: "Customers can invite friends to TBC with a link or QR code, track who has joined and see their earnings. They receive a cash reward when a friend registers and completes the required steps.",
+    tags: ["Mobile banking", "Financial management", "Referrals"],
+    images: [
+      { src: "images/projects/tbc/overview.webp", alt: "TBC home screen with expense, rewards and invitation widgets" },
+      { src: "images/projects/tbc/expenses.webp", alt: "Weekly expenses with payment totals for each period" },
+      { src: "images/projects/tbc/income.webp", alt: "Monthly income split into salary, other income and bonuses" },
+      { src: "images/projects/tbc/wealth.webp", alt: "Total wealth with separate breakdowns of assets and liabilities" },
+      { src: "images/projects/tbc/invite.webp", alt: "Invite Friends screen with reward conditions and link or QR code sharing" },
+      { src: "images/projects/tbc/referrals.webp", alt: "Referral earnings and individual waiting and joined statuses" },
+    ],
   },
   {
     title: "IDScan Digital Onboarding",

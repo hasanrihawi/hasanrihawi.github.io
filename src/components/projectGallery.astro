@@ -6,14 +6,15 @@ interface Props {
   images: Project["images"];
   /** Show a browser-style top bar with this address, e.g. "revoplyai.com". */
   chrome?: string;
+  portrait?: boolean;
 }
 
-const { title, images, chrome } = Astro.props as Props;
+const { title, images, chrome, portrait = false } = Astro.props as Props;
 const arrow = "gallery-arrow absolute top-1/2 -translate-y-1/2";
 ---
 
 <div
-  class="gallery"
+  class:list={["gallery", { portraitGallery: portrait }]}
   data-gallery
   role="group"
   aria-roledescription="carousel"
@@ -221,6 +222,23 @@ const arrow = "gallery-arrow absolute top-1/2 -translate-y-1/2";
 </div>
 
 <style>
+  .portraitGallery {
+    width: 100%;
+    max-width: calc(min(310px, 32svh) + 2 * var(--gutter));
+    margin-inline: auto;
+    min-width: 0;
+  }
+  .portraitGallery .gallery-frame {
+    background: transparent;
+    border: 0;
+  }
+  .portraitGallery .gallery-slide img {
+    aspect-ratio: 390 / 844;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
   .lightbox {
     width: 100vw;
     height: 100vh;
