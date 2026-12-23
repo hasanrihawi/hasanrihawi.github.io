@@ -227,8 +227,7 @@ export const experience = [
 export interface Project {
   title: string;
   kind: string;
-  /** flagship: full-width feature · large: two per row · compact: three per row */
-  size: "flagship" | "large" | "compact";
+  group: "featured" | "main" | "side";
   description: string;
   /** My role and contribution, taken from the experience above. */
   role?: string;
@@ -245,7 +244,7 @@ export const projects: Project[] = [
   {
     title: "RevoplyAI",
     kind: "Co-founder · Live product",
-    size: "flagship",
+    group: "featured",
     description:
       "AI customer replies for WhatsApp, Instagram, Telegram and web chat, answering from each business's own knowledge with human handoff.",
     role: "Co-founder and software architect: product architecture, AI design and engineering.",
@@ -272,9 +271,109 @@ export const projects: Project[] = [
     live: "https://revoplyai.com",
   },
   {
+    title: "IDScan Digital Onboarding",
+    kind: "GBG / IDScan · Enterprise",
+    group: "main",
+    role: "Designed and maintained the web application; delivered 10+ on-premise releases.",
+    description:
+      "ID document scanning and verification journeys delivered to banks and large enterprises, on the web, desktop and kiosks.",
+    tags: ["C#", "Web API", "Angular", "WPF"],
+    images: [
+      { src: "images/projects/onboarding/scan-id.webp", alt: "Prompt to scan an ID document" },
+      { src: "images/projects/onboarding/select-scanner.webp", alt: "Selecting a scanner" },
+      { src: "images/projects/onboarding/scanning.webp", alt: "Scanning in progress" },
+      { src: "images/projects/onboarding/scan-back.webp", alt: "Prompt to scan the back of the document" },
+      { src: "images/projects/onboarding/front-and-back.webp", alt: "Front and back of a document captured" },
+      { src: "images/projects/onboarding/additional-documents.webp", alt: "Additional documents captured" },
+      { src: "images/projects/onboarding/secure-transfer.webp", alt: "Secure transfer of the scans" },
+      { src: "images/projects/onboarding/complete.webp", alt: "Scanning complete" },
+      { src: "images/projects/onboarding/report.webp", alt: "Authentication report" },
+      { src: "images/projects/onboarding/checks.webp", alt: "Document security checks under white, ultraviolet and infrared light" },
+      { src: "images/projects/onboarding/investigate-search.webp", alt: "Investigating past scans (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-checks.webp", alt: "Authentication fields for a scan (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-fields.webp", alt: "Extracted document fields (personal details redacted)" },
+      { src: "images/projects/onboarding/investigate-reference.webp", alt: "Reference view for a scan (personal details redacted)" },
+    ],
+  },
+  {
+    title: "Identity Verification SaaS",
+    kind: "GBG · Architect and team lead",
+    group: "main",
+    role: "Led architecture and delivery, and managed a team of seven engineers.",
+    description:
+      "Microservices platform on AWS for identity verification, with single sign-on, analytics and production monitoring.",
+    tags: ["AWS", "Docker", "Microservices", "Elasticsearch"],
+    images: [
+      { src: "images/projects/identity-saas/ready-to-scan.webp", alt: "Ready to scan an ID document" },
+      { src: "images/projects/identity-saas/scanning.webp", alt: "Scanning in progress" },
+      { src: "images/projects/identity-saas/passed.webp", alt: "Document passed with scan summary" },
+      { src: "images/projects/identity-saas/search.webp", alt: "Searching past scans" },
+      { src: "images/projects/identity-saas/authentication-checks.webp", alt: "Authentication checks for a scan" },
+      { src: "images/projects/identity-saas/reference-view.webp", alt: "Scanned document compared with reference images" },
+      { src: "images/projects/identity-saas/report.webp", alt: "Authentication report" },
+      { src: "images/projects/identity-saas/report-checks.webp", alt: "Report with white, ultraviolet and infrared checks" },
+    ],
+    live: "https://www.gbg.com/en/verify-identity/document-authentication/",
+  },
+  {
+    title: "Elasticsearch Analytics Studio",
+    kind: "GBG / IDScan · Analytics",
+    group: "main",
+    description:
+      "Analytics for identity verification journeys across tenants: results by journey step, channel and document type. Events flow from AWS into Elasticsearch on Elastic Cloud, chosen for fast aggregations (about 400 ms over 10,000 records), easy scaling and built-in replicas.",
+    tags: ["Elasticsearch", "Logstash", "Kibana", "AWS"],
+    images: [
+      { src: "images/projects/analytics-studio/overview.webp", alt: "Analytics overview: journeys and results breakdown" },
+      { src: "images/projects/analytics-studio/journeys.webp", alt: "Results by journey step" },
+      { src: "images/projects/analytics-studio/channels.webp", alt: "Results by capture channel" },
+      { src: "images/projects/analytics-studio/documents.webp", alt: "Results by document type" },
+      { src: "images/projects/analytics-studio/demographics.webp", alt: "Channel trend and demographics" },
+      { src: "images/projects/analytics-studio/kibana.webp", alt: "Kibana dashboard used in the proof of concept" },
+      { src: "images/projects/analytics-studio/discover.webp", alt: "Exploring indexed scan records" },
+      { src: "images/projects/analytics-studio/pipeline.webp", alt: "Data pipeline from the tenants to Elasticsearch" },
+      { src: "images/projects/analytics-studio/architecture.webp", alt: "AWS and Elastic Cloud architecture" },
+      { src: "images/projects/analytics-studio/cluster.webp", alt: "Elastic Cloud cluster across three zones" },
+    ],
+  },
+  {
+    title: "CareDirector",
+    kind: "Advanced · Health and social care",
+    group: "main",
+    role: "Delivered features end to end across back-end services and React and Angular frontends.",
+    description:
+      "Cloud-hosted SaaS for care providers: records, scheduling and configurable business rules in a regulated domain.",
+    tags: [".NET Core", "AWS", "React", "Angular"],
+    images: [
+      { src: "images/projects/caredirector/dashboard.webp", alt: "Dashboard of dependency levels against planned and delivered hours" },
+      { src: "images/projects/caredirector/schedule.webp", alt: "Provider schedule" },
+      { src: "images/projects/caredirector/diary.webp", alt: "Provider diary" },
+      { src: "images/projects/caredirector/availability.webp", alt: "Staff availability planner" },
+      { src: "images/projects/caredirector/condition-builder.webp", alt: "Condition builder for data views" },
+      { src: "images/projects/caredirector/customizations.webp", alt: "Customization tools" },
+      { src: "images/projects/caredirector/system-management.webp", alt: "System management tools" },
+      { src: "images/projects/caredirector/staff-record.webp", alt: "Staff record with a test user" },
+      { src: "images/projects/caredirector/users.webp", alt: "System users list" },
+      { src: "images/projects/caredirector/sign-in.webp", alt: "Sign-in page" },
+    ],
+    live: "https://caredirector.us",
+  },
+  {
+    title: "Document Definition Studio",
+    kind: "IDScan · Desktop app",
+    group: "main",
+    role: "Developed the tool for document experts and data analysts.",
+    description:
+      "Design tool for adding new document types: draw the markers and segments that guide the IDScan library to recognise a document and extract its data, then test the new type and integrate it into the recognition library.",
+    tags: ["C#", "WPF"],
+    images: [
+      { src: "images/projects/document-studio/define.webp", alt: "Defining markers and segments on a document (personal details redacted)" },
+      { src: "images/projects/document-studio/test.webp", alt: "Testing a new document type against samples (personal details redacted)" },
+    ],
+  },
+  {
     title: "Mobility Intel",
     kind: "Side project · Web and mobile",
-    size: "large",
+    group: "side",
     description:
       "Product price discovery platform with watch lists, bulk pricing, a trader network and an admin control panel.",
     tags: [".NET", "Angular", "Flutter", "SQL"],
@@ -304,109 +403,9 @@ export const projects: Project[] = [
     linkedin: "https://www.linkedin.com/company/mobilityintelligence/home/",
   },
   {
-    title: "Identity Verification SaaS",
-    kind: "GBG · Architect and team lead",
-    size: "large",
-    role: "Led architecture and delivery, and managed a team of seven engineers.",
-    description:
-      "Microservices platform on AWS for identity verification, with single sign-on, analytics and production monitoring.",
-    tags: ["AWS", "Docker", "Microservices", "Elasticsearch"],
-    images: [
-      { src: "images/projects/identity-saas/ready-to-scan.webp", alt: "Ready to scan an ID document" },
-      { src: "images/projects/identity-saas/scanning.webp", alt: "Scanning in progress" },
-      { src: "images/projects/identity-saas/passed.webp", alt: "Document passed with scan summary" },
-      { src: "images/projects/identity-saas/search.webp", alt: "Searching past scans" },
-      { src: "images/projects/identity-saas/authentication-checks.webp", alt: "Authentication checks for a scan" },
-      { src: "images/projects/identity-saas/reference-view.webp", alt: "Scanned document compared with reference images" },
-      { src: "images/projects/identity-saas/report.webp", alt: "Authentication report" },
-      { src: "images/projects/identity-saas/report-checks.webp", alt: "Report with white, ultraviolet and infrared checks" },
-    ],
-    live: "https://www.gbg.com/en/verify-identity/document-authentication/",
-  },
-  {
-    title: "IDScan Digital Onboarding",
-    kind: "GBG / IDScan · Enterprise",
-    size: "large",
-    role: "Designed and maintained the web application; delivered 10+ on-premise releases.",
-    description:
-      "ID document scanning and verification journeys delivered to banks and large enterprises, on the web, desktop and kiosks.",
-    tags: ["C#", "Web API", "Angular", "WPF"],
-    images: [
-      { src: "images/projects/onboarding/scan-id.webp", alt: "Prompt to scan an ID document" },
-      { src: "images/projects/onboarding/select-scanner.webp", alt: "Selecting a scanner" },
-      { src: "images/projects/onboarding/scanning.webp", alt: "Scanning in progress" },
-      { src: "images/projects/onboarding/scan-back.webp", alt: "Prompt to scan the back of the document" },
-      { src: "images/projects/onboarding/front-and-back.webp", alt: "Front and back of a document captured" },
-      { src: "images/projects/onboarding/additional-documents.webp", alt: "Additional documents captured" },
-      { src: "images/projects/onboarding/secure-transfer.webp", alt: "Secure transfer of the scans" },
-      { src: "images/projects/onboarding/complete.webp", alt: "Scanning complete" },
-      { src: "images/projects/onboarding/report.webp", alt: "Authentication report" },
-      { src: "images/projects/onboarding/checks.webp", alt: "Document security checks under white, ultraviolet and infrared light" },
-      { src: "images/projects/onboarding/investigate-search.webp", alt: "Investigating past scans (personal details redacted)" },
-      { src: "images/projects/onboarding/investigate-checks.webp", alt: "Authentication fields for a scan (personal details redacted)" },
-      { src: "images/projects/onboarding/investigate-fields.webp", alt: "Extracted document fields (personal details redacted)" },
-      { src: "images/projects/onboarding/investigate-reference.webp", alt: "Reference view for a scan (personal details redacted)" },
-    ],
-  },
-  {
-    title: "Elasticsearch Analytics Studio",
-    kind: "GBG / IDScan · Analytics",
-    size: "large",
-    description:
-      "Analytics for identity verification journeys across tenants: results by journey step, channel and document type. Events flow from AWS into Elasticsearch on Elastic Cloud, chosen for fast aggregations (about 400 ms over 10,000 records), easy scaling and built-in replicas.",
-    tags: ["Elasticsearch", "Logstash", "Kibana", "AWS"],
-    images: [
-      { src: "images/projects/analytics-studio/overview.webp", alt: "Analytics overview: journeys and results breakdown" },
-      { src: "images/projects/analytics-studio/journeys.webp", alt: "Results by journey step" },
-      { src: "images/projects/analytics-studio/channels.webp", alt: "Results by capture channel" },
-      { src: "images/projects/analytics-studio/documents.webp", alt: "Results by document type" },
-      { src: "images/projects/analytics-studio/demographics.webp", alt: "Channel trend and demographics" },
-      { src: "images/projects/analytics-studio/kibana.webp", alt: "Kibana dashboard used in the proof of concept" },
-      { src: "images/projects/analytics-studio/discover.webp", alt: "Exploring indexed scan records" },
-      { src: "images/projects/analytics-studio/pipeline.webp", alt: "Data pipeline from the tenants to Elasticsearch" },
-      { src: "images/projects/analytics-studio/architecture.webp", alt: "AWS and Elastic Cloud architecture" },
-      { src: "images/projects/analytics-studio/cluster.webp", alt: "Elastic Cloud cluster across three zones" },
-    ],
-  },
-  {
-    title: "CareDirector",
-    kind: "Advanced · Health and social care",
-    size: "compact",
-    role: "Delivered features end to end across back-end services and React and Angular frontends.",
-    description:
-      "Cloud-hosted SaaS for care providers: records, scheduling and configurable business rules in a regulated domain.",
-    tags: [".NET Core", "AWS", "React", "Angular"],
-    images: [
-      { src: "images/projects/caredirector/dashboard.webp", alt: "Dashboard of dependency levels against planned and delivered hours" },
-      { src: "images/projects/caredirector/schedule.webp", alt: "Provider schedule" },
-      { src: "images/projects/caredirector/diary.webp", alt: "Provider diary" },
-      { src: "images/projects/caredirector/availability.webp", alt: "Staff availability planner" },
-      { src: "images/projects/caredirector/condition-builder.webp", alt: "Condition builder for data views" },
-      { src: "images/projects/caredirector/customizations.webp", alt: "Customization tools" },
-      { src: "images/projects/caredirector/system-management.webp", alt: "System management tools" },
-      { src: "images/projects/caredirector/staff-record.webp", alt: "Staff record with a test user" },
-      { src: "images/projects/caredirector/users.webp", alt: "System users list" },
-      { src: "images/projects/caredirector/sign-in.webp", alt: "Sign-in page" },
-    ],
-    live: "https://caredirector.us",
-  },
-  {
-    title: "Document Definition Studio",
-    kind: "IDScan · Desktop app",
-    size: "compact",
-    role: "Developed the tool for document experts and data analysts.",
-    description:
-      "Design tool for adding new document types: draw the markers and segments that guide the IDScan library to recognise a document and extract its data, then test the new type and integrate it into the recognition library.",
-    tags: ["C#", "WPF"],
-    images: [
-      { src: "images/projects/document-studio/define.webp", alt: "Defining markers and segments on a document (personal details redacted)" },
-      { src: "images/projects/document-studio/test.webp", alt: "Testing a new document type against samples (personal details redacted)" },
-    ],
-  },
-  {
     title: "Time & Attendance",
     kind: "IDScan · Desktop app",
-    size: "compact",
+    group: "side",
     description:
       "WPF app with fingerprint login for checking in and out and tracking breaks, with schedules, holidays and monthly reports, backed by a WCF service.",
     tags: ["C#", "WPF", "WCF"],
