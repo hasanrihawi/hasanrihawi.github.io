@@ -236,6 +236,7 @@ export interface Project {
   /** The first image is the cover. */
   images: { src: string; alt: string }[];
   code?: string;
+  repositories?: string;
   live?: string;
   linkedin?: string;
 }
@@ -399,7 +400,7 @@ export const projects: Project[] = [
       { src: "images/projects/mobility-intel/website.webp", alt: "Mobility Intel website" },
       { src: "images/projects/mobility-intel/website-full.webp", alt: "Mobility Intel website, full page" },
     ],
-    code: "https://github.com/hasanrihawi?tab=repositories&q=MobilityIntel",
+    repositories: "https://github.com/search?q=owner%3Ahasanrihawi+mobility&type=repositories",
     linkedin: "https://www.linkedin.com/company/mobilityintelligence/home/",
   },
   {

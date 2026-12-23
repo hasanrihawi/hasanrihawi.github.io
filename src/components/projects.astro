@@ -35,7 +35,20 @@ const links = (p: Project) =>
                 .filter((p) => p.group === id)
                 .map((p) => (
                   <details>
-                    <summary>{p.title}</summary>
+                    <summary>
+                      {p.title}
+                      {p.repositories && (
+                        <a
+                          class="repositories"
+                          href={p.repositories}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${p.title} repositories on GitHub`}
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+                    </summary>
                     <p>{p.description}</p>
                     {p.role && <p>{p.role}</p>}
                     <small>{p.tags.join(" · ")}</small>
@@ -124,6 +137,17 @@ const links = (p: Project) =>
 </script>
 
 <style>
+  .repositories {
+    color: var(--accent);
+    font-size: 0.9em;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .repositories:hover {
+    color: var(--text);
+  }
+
   .archive-group + .archive-group {
     margin-top: clamp(2.5rem, 4vw, 4rem);
   }
