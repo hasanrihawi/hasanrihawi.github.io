@@ -2,6 +2,7 @@
 import {
   about,
   certifications,
+  secureCodingCertificates,
   education,
   skillGroups,
   profile,
@@ -37,16 +38,77 @@ import {
       </details>
       <details id="certifications">
         <summary>Education & credentials</summary>
+        <section class="credentials" aria-labelledby="security-title">
+          <h4 id="security-title">Application Security &amp; Secure Coding</h4>
+          <p>
+            In two practical assessments, I identified and fixed exposed
+            secrets, weak credential protection, cross-site request forgery
+            (CSRF), missing function-level access controls and insecure direct
+            object references (IDOR).
+          </p>
+          {
+            secureCodingCertificates.map((cert) => (
+              <a
+                href={asset(cert.file)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  {cert.name}
+                  <small>
+                    {cert.date} · Score {cert.score}
+                  </small>
+                </span>
+                <span class="indicator">PDF ↗</span>
+              </a>
+            ))
+          }
+        </section>
+        <section class="credentials" aria-labelledby="certificates-title">
+          <h4 id="certificates-title">Certifications</h4>
+          {
+            certifications.map((c) =>
+              c.href ? (
+                <a href={c.href} target="_blank" rel="noopener noreferrer">
+                  <span>
+                    {c.name}
+                    <small>{c.issuer} · {c.detail}</small>
+                  </span>
+                  <span class="indicator" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <p>{c.name}<small>{c.detail}</small></p>
+              )
+            )
+          }
+        </section>
         <p>{education.degree}<br />{education.school} · {education.period}</p>
-        {
-          certifications.map((c) => (
-            <p>
-              {c.href ? <a href={c.href}>{c.name} ↗</a> : c.name}
-              <small>{c.detail}</small>
-            </p>
-          ))
-        }
       </details>
     </div>
   </div>
 </section>
+
+<style>
+  .credentials {
+    margin-block: 1rem 2rem;
+  }
+  .credentials h4 {
+    font-weight: 650;
+    font-size: 1.15rem;
+  }
+  .credentials a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .indicator {
+    color: var(--accent);
+    font:
+      600 0.9rem Consolas,
+      monospace;
+    white-space: nowrap;
+  }
+</style>
