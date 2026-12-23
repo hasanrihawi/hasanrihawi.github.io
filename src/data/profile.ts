@@ -452,37 +452,72 @@ export const openSource = [
   },
 ];
 
-export const secureCodingCertificates = [
-  {
-    name: "Secure Coding Certificate – C# (.NET) Core · Q3",
-    date: "6 October 2026",
-    score: "100%",
-    file: "certificates/secure-coding-2026-10-06.pdf",
-  },
-  {
-    name: "Secure Coding Certificate – C# (.NET) Core",
-    date: "14 January 2026",
-    score: "100%",
-    file: "certificates/secure-coding-2026-01-14.pdf",
-  },
-];
-
 export const certifications: {
   name: string;
   issuer: string;
   detail: string;
   status?: "progress" | "past";
   href?: string;
+  preview?: string;
 }[] = [
-  { name: "Level Up: SQL", issuer: "LinkedIn Learning", detail: "August 2023", href: "https://www.linkedin.com/learning/certificates/54c98167be09e7f8d68120b8f6b66af146b8eae3a66f8cb0dee4874eb8e6ac9d/" },
-  { name: "Azure Event Grid", issuer: "LinkedIn Learning", detail: "August 2023", href: "https://www.linkedin.com/learning/certificates/602bbf792d072210f22d77d2c6cf4d58aaed1b4c7fd365e4734d7007cf29bef9/" },
-  { name: "AWS Certified Solutions Architect – Associate", issuer: "AWS", detail: "Issued Dec 2021 · Expired Dec 2024", status: "past", href: "https://www.credly.com/badges/647e9876-391f-491b-a2aa-aef05ada4121" },
-  { name: "EF SET English Certificate – C1 Advanced", issuer: "EF SET", detail: "2021", href: "https://www.efset.org/cert/7MRTcP" },
-  { name: "REST API (Intermediate)", issuer: "HackerRank", detail: "September 2021", href: "https://www.hackerrank.com/certificates/e6bc8cba9e09" },
-  { name: "SQL", issuer: "HackerRank", detail: "July 2021", href: "https://www.hackerrank.com/certificates/8b7caa383edf" },
-  { name: "C#", issuer: "HackerRank", detail: "July 2021", href: "https://www.hackerrank.com/certificates/baf3b038cad5" },
-  { name: "Problem Solving", issuer: "HackerRank", detail: "May 2021", href: "https://www.hackerrank.com/certificates/cf0278effd34" },
-  { name: "AWS Certified Developer – Associate", issuer: "AWS", detail: "Issued Aug 2020 · Expired Aug 2023", status: "past", href: "https://www.credly.com/badges/5643946a-5b28-4e11-9c95-875f864facb0" },
+  {
+    name: "Secure Coding · .NET Core",
+    issuer: "C# · October 2026",
+    detail: "100% · PDF",
+    preview: "certificates/secure-coding-2026-10-06.webp",
+    href: asset("certificates/secure-coding-2026-10-06.pdf"),
+  },
+  {
+    name: "Secure Coding · .NET Core",
+    issuer: "C# · January 2026",
+    detail: "100% · PDF",
+    preview: "certificates/secure-coding-2026-01-14.webp",
+    href: asset("certificates/secure-coding-2026-01-14.pdf"),
+  },
+  {
+    name: "AWS Solutions Architect",
+    issuer: "Associate",
+    detail: "Expired Dec 2024",
+    status: "past",
+    preview: "certificates/aws-architect.webp",
+    href: "https://www.credly.com/badges/647e9876-391f-491b-a2aa-aef05ada4121",
+  },
+  {
+    name: "AWS Developer",
+    issuer: "Associate",
+    detail: "Expired Aug 2023",
+    status: "past",
+    preview: "certificates/aws-developer.webp",
+    href: "https://www.credly.com/badges/5643946a-5b28-4e11-9c95-875f864facb0",
+  },
+  {
+    name: "Azure Event Grid",
+    issuer: "LinkedIn Learning",
+    detail: "August 2023",
+    preview: "certificates/azure-event-grid.webp",
+    href: "https://www.linkedin.com/learning/certificates/602bbf792d072210f22d77d2c6cf4d58aaed1b4c7fd365e4734d7007cf29bef9/",
+  },
+  {
+    name: "Level Up: SQL",
+    issuer: "LinkedIn Learning",
+    detail: "August 2023",
+    preview: "certificates/level-up-sql.webp",
+    href: "https://www.linkedin.com/learning/certificates/54c98167be09e7f8d68120b8f6b66af146b8eae3a66f8cb0dee4874eb8e6ac9d/",
+  },
+  {
+    name: "REST API (Intermediate)",
+    issuer: "HackerRank",
+    detail: "September 2021",
+    preview: "certificates/rest-api.webp",
+    href: "https://www.hackerrank.com/certificates/e6bc8cba9e09",
+  },
+  {
+    name: "English · C1 Advanced",
+    issuer: "EF SET",
+    detail: "April 2021",
+    preview: "certificates/ef-set.webp",
+    href: "https://www.efset.org/cert/7MRTcP",
+  },
   { name: "Microsoft Certified: Azure Solutions Architect Expert", issuer: "Microsoft", detail: "In preparation", status: "progress" },
   { name: "AWS Certified Generative AI Developer – Professional", issuer: "AWS", detail: "In preparation", status: "progress" },
 ];

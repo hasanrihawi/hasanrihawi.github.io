@@ -2,7 +2,6 @@
 import {
   about,
   certifications,
-  secureCodingCertificates,
   education,
   skillGroups,
   profile,
@@ -36,79 +35,104 @@ import {
           ))
         }
       </details>
-      <details id="certifications">
+      <details id="certifications" open>
         <summary>Education & credentials</summary>
-        <section class="credentials" aria-labelledby="security-title">
-          <h4 id="security-title">Application Security &amp; Secure Coding</h4>
+        <div class="gallery">
+          {
+            certifications.map((cert) => cert.href && cert.preview && (
+              <a href={cert.href} target="_blank" rel="noopener noreferrer">
+                <span class="preview">
+                  <img src={asset(cert.preview)} loading="lazy" alt="" />
+                </span>
+                <strong>{cert.name}<span aria-hidden="true">↗</span></strong>
+                <small>{cert.issuer}<br />{cert.detail}</small>
+              </a>
+            ))
+          }
+        </div>
+        <details class="security">
+          <summary>Application Security &amp; Secure Coding</summary>
           <p>
             In two practical assessments, I identified and fixed exposed
             secrets, weak credential protection, cross-site request forgery
             (CSRF), missing function-level access controls and insecure direct
             object references (IDOR).
           </p>
-          {
-            secureCodingCertificates.map((cert) => (
-              <a
-                href={asset(cert.file)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  {cert.name}
-                  <small>
-                    {cert.date} · Score {cert.score}
-                  </small>
-                </span>
-                <span class="indicator">PDF ↗</span>
-              </a>
-            ))
-          }
-        </section>
-        <section class="credentials" aria-labelledby="certificates-title">
-          <h4 id="certificates-title">Certifications</h4>
-          {
-            certifications.map((c) =>
-              c.href ? (
-                <a href={c.href} target="_blank" rel="noopener noreferrer">
-                  <span>
-                    {c.name}
-                    <small>{c.issuer} · {c.detail}</small>
-                  </span>
-                  <span class="indicator" aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <p>{c.name}<small>{c.detail}</small></p>
-              )
-            )
-          }
-        </section>
-        <p>{education.degree}<br />{education.school} · {education.period}</p>
+        </details>
+        <h4>In preparation</h4>
+        {certifications.map((cert) => cert.status === "progress" && <small>{cert.name}</small>)}
+        <h4>Education</h4>
+        <small>{education.degree}<br />{education.school} · {education.period}</small>
       </details>
     </div>
   </div>
 </section>
 
 <style>
-  .credentials {
-    margin-block: 1rem 2rem;
+  #certifications {
+    container-type: inline-size;
   }
-  .credentials h4 {
-    font-weight: 650;
-    font-size: 1.15rem;
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    margin: 1rem 0 2rem;
   }
-  .credentials a {
+  @container (min-width: 42rem) {
+    .gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    background: #19191d;
+    border: 1px solid var(--line);
+    margin-bottom: .75rem;
+    position: relative;
+  }
+  .preview img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .preview img[src$="/ef-set.webp"] {
+    object-fit: cover;
+    object-position: top center;
+  }
+  .gallery strong {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-bottom: 1px solid var(--line);
+    gap: .25rem;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
-  .indicator {
+  .gallery strong span, .gallery a:is(:hover, :focus-visible) strong {
     color: var(--accent);
-    font:
-      600 0.9rem Consolas,
-      monospace;
-    white-space: nowrap;
+  }
+  .gallery a:is(:hover, :focus-visible) .preview {
+    border-color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .preview {
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .gallery a:is(:hover, :focus-visible) .preview {
+      transform: translateY(-4px);
+    }
+  }
+  .gallery small {
+    font-size: .78rem;
+  }
+  h4 {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .security {
+    border-top: 1px solid var(--line);
   }
 </style>
