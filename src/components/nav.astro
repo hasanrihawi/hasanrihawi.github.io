@@ -4,7 +4,17 @@ import { profile } from "@/data/profile";
 
 <header class="mast">
   <a href="#top" class="brand"><b aria-hidden="true">//</b>{profile.name}</a>
-  <nav aria-label="Main">
+  <button
+    type="button"
+    class="menu-toggle"
+    aria-label="Menu"
+    aria-controls="main-nav"
+    aria-expanded="false"
+    hidden
+  >
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="main-nav" aria-label="Main">
     <a href="#projects">Work</a>
     <a href="#experience">Experience</a>
     <a href="#certifications">Certifications</a>
@@ -13,3 +23,32 @@ import { profile } from "@/data/profile";
     <a href="#contact">Contact</a>
   </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
+  const nav = document.getElementById("main-nav")!;
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const closeMenu = () => toggle.setAttribute("aria-expanded", "false");
+
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(!isOpen()));
+  });
+  document.addEventListener("click", (event) => {
+    if (isOpen() && event.target instanceof Element && !toggle.contains(event.target)) {
+      if (!nav.contains(event.target) || event.target.closest("a")) closeMenu();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("focusin", (event) => {
+    if (event.target instanceof Node && event.target !== toggle && !nav.contains(event.target)) {
+      closeMenu();
+    }
+  });
+  matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
+</script>
