@@ -461,20 +461,6 @@ export const certifications: {
   preview?: string;
 }[] = [
   {
-    name: "Secure Coding · .NET Core",
-    issuer: "C# · October 2026",
-    detail: "100% · PDF",
-    preview: "certificates/secure-coding-2026-10-06.webp",
-    href: asset("certificates/secure-coding-2026-10-06.pdf"),
-  },
-  {
-    name: "Secure Coding · .NET Core",
-    issuer: "C# · January 2026",
-    detail: "100% · PDF",
-    preview: "certificates/secure-coding-2026-01-14.webp",
-    href: asset("certificates/secure-coding-2026-01-14.pdf"),
-  },
-  {
     name: "AWS Solutions Architect",
     issuer: "Associate",
     detail: "Expired Dec 2024",
@@ -489,6 +475,20 @@ export const certifications: {
     status: "past",
     preview: "certificates/aws-developer.webp",
     href: "https://www.credly.com/badges/5643946a-5b28-4e11-9c95-875f864facb0",
+  },
+  {
+    name: "Secure Coding · .NET Core",
+    issuer: "C# · October 2026",
+    detail: "100% · PDF",
+    preview: "certificates/secure-coding-2026-10-06.webp",
+    href: asset("certificates/secure-coding-2026-10-06.pdf"),
+  },
+  {
+    name: "Secure Coding · .NET Core",
+    issuer: "C# · January 2026",
+    detail: "100% · PDF",
+    preview: "certificates/secure-coding-2026-01-14.webp",
+    href: asset("certificates/secure-coding-2026-01-14.pdf"),
   },
   {
     name: "Azure Event Grid",

@@ -25,6 +25,11 @@ import { profile } from "@/data/profile";
   </nav>
   <span class="scroll-progress" aria-hidden="true"></span>
 </header>
+<a class="back-to-top" href="#top" aria-label="Back to top" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M12 21V4M4 12l8-8 8 8" />
+  </svg>
+</a>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
@@ -55,6 +60,7 @@ import { profile } from "@/data/profile";
   matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
 
   const header = nav.closest("header")!;
+  const backToTop = document.querySelector<HTMLAnchorElement>(".back-to-top")!;
   const progress = header.querySelector<HTMLElement>(".scroll-progress")!;
   const label = header.querySelector<HTMLElement>(".current-section")!;
   const sections = Array.from(nav.querySelectorAll("a"), (link) => ({
@@ -75,6 +81,8 @@ import { profile } from "@/data/profile";
       next = link;
     }
     progress.style.transform = `scaleX(${atEnd ? 1 : fraction})`;
+    const nearTop = window.scrollY < 200;
+    if (backToTop.hidden !== nearTop) backToTop.hidden = nearTop;
     if (next === current) return;
     current?.removeAttribute("aria-current");
     next?.setAttribute("aria-current", "location");

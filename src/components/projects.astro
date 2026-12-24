@@ -7,6 +7,13 @@ interface Props {
 }
 const { archive = false } = Astro.props;
 const feature = projects.find((p) => p.group === "featured")!;
+const liveSite = feature.live ? new URL(feature.live) : undefined;
+if (liveSite) {
+  liveSite.searchParams.set("utm_source", "hasanrihavi.dev");
+  liveSite.searchParams.set("utm_medium", "referral");
+  liveSite.searchParams.set("utm_campaign", "portfolio");
+  liveSite.searchParams.set("utm_content", "live_site");
+}
 const archiveGroups = [
   { id: "main", title: "Main Projects" },
   { id: "side", title: "Side Projects" },
@@ -100,8 +107,8 @@ const links = (p: Project) =>
             web chat into one inbox, with AI replies and human handoff.
           </p>
           <div class="feature-actions">
-            {feature.live && (
-              <a class="action" href={feature.live} target="_blank" rel="noopener noreferrer">
+            {liveSite && (
+              <a class="action" href={liveSite.href} target="_blank" rel="noopener noreferrer">
                 Live Site <span aria-hidden="true">↗</span>
               </a>
             )}

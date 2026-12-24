@@ -73,6 +73,23 @@ nav,
   border-bottom: 1px solid #aaa9a1;
   z-index: 4;
 }
+.back-to-top:not([hidden]) {
+  position: fixed;
+  z-index: 3;
+  right: calc(clamp(12px, 2vw, 32px) + env(safe-area-inset-right));
+  bottom: calc(clamp(16px, 2vw, 32px) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 2px 12px #0006;
+}
+.back-to-top:not([hidden]):hover {
+  background: var(--text);
+}
 .scroll-progress {
   position: absolute;
   inset: auto 0 -1px;
