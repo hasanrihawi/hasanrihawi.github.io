@@ -92,15 +92,23 @@ const links = (p: Project) =>
       </h2>
       <article class="feature">
         <div class="description">
+          {feature.live && <span class="live-status">Live</span>}
           <h3>{feature.title}</h3>
           <p>AI customer support across messaging channels.</p>
           <p>
             I co-founded RevoplyAI to bring WhatsApp, Instagram, Telegram and
             web chat into one inbox, with AI replies and human handoff.
           </p>
-          <a class="text-link" href="#case-study">
-            View case study <span aria-hidden="true">→</span>
-          </a>
+          <div class="feature-actions">
+            {feature.live && (
+              <a class="action" href={feature.live} target="_blank" rel="noopener noreferrer">
+                Live Site <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <a class="text-link" href="#case-study">
+              View case study <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
         <Stack />
       </article>
@@ -155,6 +163,41 @@ const links = (p: Project) =>
 </script>
 
 <style>
+  .live-status {
+    display: flex;
+    align-items: center;
+    gap: .65em;
+    color: var(--accent);
+    font: 700 13px/1.2 Consolas, monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: .85rem;
+  }
+  .live-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .feature-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem clamp(1rem, 1.5vw, 2rem);
+    margin-top: clamp(1.25rem, 2.6vw, 3rem);
+  }
+  .feature-actions a {
+    margin: 0;
+    gap: .65em;
+    font-size: clamp(12px, 1vw, 16px);
+  }
+  .feature-actions .action {
+    padding-inline: 1.25em;
+  }
+
   .mobile-project h5 {
     font-weight: 650;
     color: var(--accent);

@@ -17,7 +17,8 @@
   --surface-2: #1a1a1d;
 }
 html {
-  scroll-padding-top: 18px;
+  --nav-height: clamp(62px, 5vw, 94px);
+  scroll-padding-top: calc(var(--nav-height) + 18px);
 }
 body {
   width: 100%;
@@ -63,12 +64,21 @@ nav,
   align-items: center;
 }
 .mast {
-  height: clamp(62px, 5cqw, 94px);
-  min-height: 62px;
+  height: var(--nav-height);
+  margin-inline: 3.85%;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
   justify-content: space-between;
   border-bottom: 1px solid #aaa9a1;
-  position: relative;
-  z-index: 2;
+  z-index: 4;
+}
+.mast:before {
+  content: "";
+  position: absolute;
+  inset: 0 -4.18%;
+  background: var(--bg);
+  z-index: -1;
 }
 .mast:after {
   content: "";
@@ -106,8 +116,8 @@ summary:hover {
   color: var(--accent);
 }
 .opening {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
   display: flex;
   flex-direction: column;
 }
@@ -442,7 +452,7 @@ small {
     position: absolute;
     inset: 100% 0 auto;
     display: block;
-    max-height: calc(100dvh - 70px);
+    max-height: calc(100dvh - var(--nav-height) - 8px);
     overflow-y: auto;
     background: var(--surface);
     border-block: 1px solid var(--line-strong);
@@ -586,9 +596,8 @@ small {
 }
 
 @media (min-width: 851px) and (min-aspect-ratio: 19/10) {
-  .mast {
-    height: clamp(56px, 8svh, 90px);
-    min-height: 0;
+  html {
+    --nav-height: clamp(56px, 8svh, 90px);
   }
   #home {
     padding-block: 2.6svh 3.6svh;
@@ -798,10 +807,10 @@ small {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  html {
+    --nav-height: 56px;
+  }
   .mast {
-    min-height: 44px;
-    height: auto;
-    padding-block: 6px;
     gap: 4px;
   }
   #home {
@@ -840,7 +849,7 @@ small {
   #home {
     padding-top: 4px;
   }
-  .mast {
-    padding-block: 0;
+  html {
+    --nav-height: 44px;
   }
 }
