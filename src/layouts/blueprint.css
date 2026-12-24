@@ -73,6 +73,15 @@ nav,
   border-bottom: 1px solid #aaa9a1;
   z-index: 4;
 }
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
 .mast:before {
   content: "";
   position: absolute;

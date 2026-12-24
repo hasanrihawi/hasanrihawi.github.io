@@ -23,6 +23,7 @@ import { profile } from "@/data/profile";
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
+  <span class="scroll-progress" aria-hidden="true"></span>
 </header>
 
 <script>
@@ -54,6 +55,7 @@ import { profile } from "@/data/profile";
   matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
 
   const header = nav.closest("header")!;
+  const progress = header.querySelector<HTMLElement>(".scroll-progress")!;
   const label = header.querySelector<HTMLElement>(".current-section")!;
   const sections = Array.from(nav.querySelectorAll("a"), (link) => ({
     link,
@@ -61,15 +63,18 @@ import { profile } from "@/data/profile";
   }));
   let current: HTMLAnchorElement | undefined;
 
-  function updateCurrentSection() {
+  function updateNavigation() {
     const headerHeight = header.offsetHeight;
     const marker = headerHeight + (window.innerHeight - headerHeight) * 0.25;
-    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const atEnd = range > 0 && window.scrollY >= range - 2;
+    const fraction = range > 0 ? Math.max(0, window.scrollY / range) : 0;
     let next: HTMLAnchorElement | undefined;
     for (const { link, section } of sections) {
       if (!atEnd && section.getBoundingClientRect().top > marker) break;
       next = link;
     }
+    progress.style.transform = `scaleX(${atEnd ? 1 : fraction})`;
     if (next === current) return;
     current?.removeAttribute("aria-current");
     next?.setAttribute("aria-current", "location");
@@ -77,9 +82,10 @@ import { profile } from "@/data/profile";
     current = next;
   }
 
-  window.addEventListener("scroll", updateCurrentSection, { passive: true });
-  window.addEventListener("resize", updateCurrentSection);
-  const observer = new ResizeObserver(updateCurrentSection);
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  const observer = new ResizeObserver(updateNavigation);
+  observer.observe(document.body);
   for (const { section } of sections) observer.observe(section);
-  updateCurrentSection();
+  updateNavigation();
 </script>
