@@ -413,6 +413,7 @@ small {
     gap: 4%;
   }
 }
+.current-section,
 .menu-toggle {
   display: none;
 }
@@ -420,6 +421,15 @@ small {
   .mast:after {
     right: -6px;
     pointer-events: none;
+  }
+  .current-section {
+    display: block;
+    margin-left: auto;
+    margin-right: .25rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: clamp(12px, 3.5vw, 15px);
+    white-space: nowrap;
   }
   .menu-toggle:not([hidden]) {
     display: grid;
@@ -471,6 +481,13 @@ small {
 @media (prefers-reduced-motion: no-preference) {
   .menu-toggle span {
     transition: transform .18s ease, opacity .18s ease;
+  }
+}
+@media (max-width: 360px) {
+  .mast .brand {
+    font-size: 12px;
+    gap: 6px;
+    letter-spacing: .09em;
   }
 }
 @media (max-width: 680px) {

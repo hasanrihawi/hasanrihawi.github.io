@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 
 <header class="mast">
   <a href="#top" class="brand"><b aria-hidden="true">//</b>{profile.name}</a>
+  <span class="current-section">Home</span>
   <button
     type="button"
     class="menu-toggle"
@@ -15,7 +16,7 @@ import { profile } from "@/data/profile";
     <span></span><span></span><span></span>
   </button>
   <nav id="main-nav" aria-label="Main">
-    <a href="#projects">Work</a>
+    <a href="#projects">Featured Work</a>
     <a href="#experience">Experience</a>
     <a href="#certifications">Certifications</a>
     <a href="#archive">More Work</a>
@@ -53,6 +54,7 @@ import { profile } from "@/data/profile";
   matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
 
   const header = nav.closest("header")!;
+  const label = header.querySelector<HTMLElement>(".current-section")!;
   const sections = Array.from(nav.querySelectorAll("a"), (link) => ({
     link,
     section: document.getElementById(link.hash.slice(1))!,
@@ -71,6 +73,7 @@ import { profile } from "@/data/profile";
     if (next === current) return;
     current?.removeAttribute("aria-current");
     next?.setAttribute("aria-current", "location");
+    label.textContent = next?.textContent ?? "Home";
     current = next;
   }
 
