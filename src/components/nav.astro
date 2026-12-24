@@ -51,4 +51,32 @@ import { profile } from "@/data/profile";
     }
   });
   matchMedia("(max-width: 780px)").addEventListener("change", closeMenu);
+
+  const header = nav.closest("header")!;
+  const sections = Array.from(nav.querySelectorAll("a"), (link) => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))!,
+  }));
+  let current: HTMLAnchorElement | undefined;
+
+  function updateCurrentSection() {
+    const headerHeight = header.offsetHeight;
+    const marker = headerHeight + (window.innerHeight - headerHeight) * 0.25;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    let next: HTMLAnchorElement | undefined;
+    for (const { link, section } of sections) {
+      if (!atEnd && section.getBoundingClientRect().top > marker) break;
+      next = link;
+    }
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "location");
+    current = next;
+  }
+
+  window.addEventListener("scroll", updateCurrentSection, { passive: true });
+  window.addEventListener("resize", updateCurrentSection);
+  const observer = new ResizeObserver(updateCurrentSection);
+  for (const { section } of sections) observer.observe(section);
+  updateCurrentSection();
 </script>

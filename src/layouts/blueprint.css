@@ -111,6 +111,7 @@ nav {
   font-size: clamp(14px, 1.24cqw, 18px);
   padding-right: 2.3cqw;
 }
+nav a[aria-current="location"],
 a:hover,
 summary:hover {
   color: var(--accent);
