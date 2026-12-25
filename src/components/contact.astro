@@ -101,9 +101,8 @@ const row = "flex items-center gap-4 py-4";
     <div class="lg:col-span-6">
       <form
         id="contact-form"
-        action={formId
-          ? `https://formspree.io/f/${formId}`
-          : `mailto:${profile.email}`}
+        action={formId ? `https://formspree.io/f/${formId}` : undefined}
+        data-email={profile.email}
         method="POST"
         data-mode={formId ? "formspree" : "mailto"}
         class="flex flex-col gap-4"
@@ -171,7 +170,7 @@ const row = "flex items-center gap-4 py-4";
       const body = encodeURIComponent(
         `${data.get("message")}\n\nReply to: ${data.get("reply_to")}`,
       );
-      window.location.href = `${form.getAttribute("action")}?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
       return;
     }
 
